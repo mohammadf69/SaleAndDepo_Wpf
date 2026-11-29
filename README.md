@@ -1,4 +1,6 @@
-# Sales and Inventory Management System
+# SaleAndDepo_Wpf
+
+Sales and Inventory Management System
 
 A Windows desktop application built with C# and WPF for managing sales, customers, products, inventory movements, user access, and business reports.
 
@@ -72,7 +74,7 @@ Do not commit real database passwords, SMS credentials, customer data, or other 
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/mohammadf69/project.git
+   git clone https://github.com/mohammadf69/SaleAndDepo_Wpf.git
    ```
 2. Open `project.sln` in Visual Studio.
 3. Restore NuGet packages.
