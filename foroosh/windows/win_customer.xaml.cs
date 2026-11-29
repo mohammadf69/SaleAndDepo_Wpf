@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data.SqlClient;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -45,7 +47,7 @@ namespace foroosh
         {
 
             txt_name.Focus();
-            showcustomerinfo(search);
+            showcustomerinfo();
         }
 
         private void Image_close_MouseDown(object sender, MouseButtonEventArgs e)
@@ -54,40 +56,47 @@ namespace foroosh
         }
       
         ///////////////تابع ساخت شرط برای نمایش در دیتا گرید 
-        private void showcustomerinfo(Func<string>searchstringforcustomer)
+        private void showcustomerinfo()
         {
+            var sql = new StringBuilder(
+                "SELECT * FROM vw_customers WHERE startdate BETWEEN @startDate AND @endDate");
+            var parameters = new List<SqlParameter>
+            {
+                new SqlParameter("@startDate", Convert.ToDateTime(c_az.Text)),
+                new SqlParameter("@endDate", Convert.ToDateTime(c_ta.Text))
+            };
 
-            var query = database.Database.SqlQuery<vw_customers>("select *from vw_customers where 1=1 " + searchstringforcustomer());
-            var i = query.ToList();
-            dataGrid_customer.ItemsSource = i;
-          
-        }
-        private string search()
-        {
-            string searchstring = " and startdate between ' " + string.Format("{0:yyyy/MM/dd}", Convert.ToDateTime(c_az.Text)) + "' and '" + String.Format("{0:yyyy/MM/dd}", Convert.ToDateTime(c_ta.Text)) + "'";
-            if (txt_name.Text != "")
+            if (!string.IsNullOrWhiteSpace(txt_name.Text))
             {
-                searchstring += " and customername like '%" + txt_name.Text.Trim() + "%'";
-            }
-            if (txt_address.Text!="")
-            {
-                searchstring += " and customeraddress like '%" + txt_address.Text.Trim() + "%'";
-            }
-            if (txt_tell.Text!="")
-            {
-                searchstring += " and customertel like '%" + txt_tell.Text.Trim() + "%'";
-            }
-            if (rdb_active.IsChecked==true)
-            {
-                searchstring += " and customeractive=1 ";
-            }
-            else if (rdb_deactive.IsChecked==true)
-            {
-                searchstring += " and customeractive=2";
+                sql.Append(" AND customername LIKE @customerName");
+                parameters.Add(new SqlParameter("@customerName", "%" + txt_name.Text.Trim() + "%"));
             }
 
-            return searchstring;
+            if (!string.IsNullOrWhiteSpace(txt_address.Text))
+            {
+                sql.Append(" AND customeraddress LIKE @customerAddress");
+                parameters.Add(new SqlParameter("@customerAddress", "%" + txt_address.Text.Trim() + "%"));
+            }
 
+            if (!string.IsNullOrWhiteSpace(txt_tell.Text))
+            {
+                sql.Append(" AND customertel LIKE @customerTel");
+                parameters.Add(new SqlParameter("@customerTel", "%" + txt_tell.Text.Trim() + "%"));
+            }
+
+            if (rdb_active.IsChecked == true)
+            {
+                sql.Append(" AND customeractive = @customerActive");
+                parameters.Add(new SqlParameter("@customerActive", 1));
+            }
+            else if (rdb_deactive.IsChecked == true)
+            {
+                sql.Append(" AND customeractive = @customerActive");
+                parameters.Add(new SqlParameter("@customerActive", 2));
+            }
+
+            var rows = database.Database.SqlQuery<vw_customers>(sql.ToString(), parameters.ToArray()).ToList();
+            dataGrid_customer.ItemsSource = rows;
         }
     
 
