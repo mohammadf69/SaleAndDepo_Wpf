@@ -1,0 +1,17 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:foroosh.windows"
+        xmlns:Viewer="clr-namespace:SAPBusinessObjects.WPF.Viewer;assembly=SAPBusinessObjects.WPF.Viewer" xmlns:PersianDateControls="clr-namespace:Arash.PersianDateControls;assembly=PersianDateControls" x:Class="foroosh.win_showReport"
+        mc:Ignorable="d"
+        Title="نمایش گزارشات سیستم" Height="800" Width="1250" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" >
+    <Grid Margin="0,0,2,0">
+        <PersianDateControls:PersianDatePicker x:Name="calender" HorizontalAlignment="Left" Height="100" Margin="174,230,0,0" VerticalAlignment="Top" Width="100" Visibility="Hidden"/>
+
+        <Viewer:CrystalReportsViewer x:Name="crv" HorizontalAlignment="Left" Height="749" Margin="10,10,0,0" VerticalAlignment="Top" Width="1082" Grid.RowSpan="2" ToggleSidePanel="None">
+        </Viewer:CrystalReportsViewer>
+
+    </Grid>
+</Window>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="224561cb92154b379d9a4369071c11af" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="anbarzamzamModel.user" Width="1.5" PointX="16.875" PointY="1.625" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_users" Width="1.5" PointX="27.25" PointY="4" />
+        <EntityTypeShape EntityType="anbarzamzamModel.product" Width="1.5" PointX="3" PointY="0.75" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_procuct" Width="1.5" PointX="24.625" PointY="0.5" />
+        <AssociationConnector Association="anbarzamzamModel.FK_product_userID" />
+        <EntityTypeShape EntityType="anbarzamzamModel.productprice" Width="1.5" PointX="10.125" PointY="1.125" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_productprice" Width="1.5" PointX="27.125" PointY="12.625" />
+        <AssociationConnector Association="anbarzamzamModel.FK_productprice_product" />
+        <AssociationConnector Association="anbarzamzamModel.FK_productprice_userid" />
+        <EntityTypeShape EntityType="anbarzamzamModel.inventory" Width="1.5" PointX="7.375" PointY="1.125" />
+        <AssociationConnector Association="anbarzamzamModel.FK_Inventory_UserID" />
+        <AssociationConnector Association="anbarzamzamModel.FK_Invetory_ProductID" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_inventory" Width="1.5" PointX="3" PointY="4.625" />
+        <EntityTypeShape EntityType="anbarzamzamModel.UserLog" Width="1.5" PointX="0.75" PointY="7.875" />
+        <AssociationConnector Association="anbarzamzamModel.FK_UserLog_UserID" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_UserLog" Width="1.5" PointX="24.375" PointY="12.25" />
+        <EntityTypeShape EntityType="anbarzamzamModel.DateHistory" Width="1.5" PointX="21.625" PointY="12.5" />
+        <EntityTypeShape EntityType="anbarzamzamModel.customer" Width="1.5" PointX="3" PointY="11.625" />
+        <AssociationConnector Association="anbarzamzamModel.FK_customer_userIdD" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_customers" Width="1.5" PointX="5.375" PointY="11.75" />
+        <EntityTypeShape EntityType="anbarzamzamModel.invoice" Width="1.5" PointX="8.375" PointY="11.875" />
+        <AssociationConnector Association="anbarzamzamModel.FK_invoice_customerid" />
+        <AssociationConnector Association="anbarzamzamModel.fk_invoice_userid" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_invoiceitem" Width="1.5" PointX="10.375" PointY="10.75" />
+        <EntityTypeShape EntityType="anbarzamzamModel.invoiceitem" Width="1.5" PointX="12.625" PointY="7.5" />
+        <AssociationConnector Association="anbarzamzamModel.fk_invoiceid_invoiceitem" />
+        <AssociationConnector Association="anbarzamzamModel.fk_productid_invoiceitem" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_invoice" Width="1.5" PointX="26.5" PointY="8" />
+        <EntityTypeShape EntityType="anbarzamzamModel.system_part" Width="1.5" PointX="12.375" PointY="10.75" />
+        <EntityTypeShape EntityType="anbarzamzamModel.vw_sysytem" Width="1.5" PointX="12.375" PointY="13.75" />
+        <EntityTypeShape EntityType="anbarzamzamModel.user_access" Width="1.5" PointX="23.75" PointY="7" />
+        <AssociationConnector Association="anbarzamzamModel.fk_syspart" />
+        <AssociationConnector Association="anbarzamzamModel.fk_user_accessid" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

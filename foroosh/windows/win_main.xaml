@@ -1,0 +1,140 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:Custom="http://schemas.microsoft.com/winfx/2006/xaml/presentation/ribbon" xmlns:PersianDateControls="clr-namespace:Arash.PersianDateControls;assembly=PersianDateControls"
+    xmlns:local1="clr-namespace:foroosh" x:Class="foroosh.windows.win_main"
+        mc:Ignorable="d"
+        Title="" Height="640" Width="1200" WindowStartupLocation="CenterScreen" WindowStyle="ToolWindow" Loaded="Window_Loaded" Closed="Window_Closed">
+    <Grid RenderTransformOrigin="0.495,0.52">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0*"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="0*"/>
+            <ColumnDefinition Width="0*"/>
+        </Grid.ColumnDefinitions>
+        <Custom:Ribbon x:Name="ribbon" HorizontalAlignment="Left" Height="135" Margin="4,0,0,0" VerticalAlignment="Top" Width="1188" Grid.ColumnSpan="2" FlowDirection="RightToLeft" FontFamily="b yekan" FontSize="12" MouseDown="Ribbon_MouseDown" Collapsed="Ribbon_Collapsed">
+            <Custom:Ribbon.QuickAccessToolBar>
+                <Custom:RibbonQuickAccessToolBar>
+                    <Custom:RibbonSplitButton  SmallImageSource="/img/advanced.tiff">
+                        <Custom:RibbonSplitMenuItem Header="درباره ما" ImageSource="/img/12.png"/>
+                        <Custom:RibbonSplitMenuItem Header="ارتباط با  ما" ImageSource="/img/send.png" Click="Btn_ErtebatBaMa"/>
+                        <Custom:RibbonSplitMenuItem Header="خروج" ImageSource="/img/exit.png" Click="Btn_exit"/>
+                    </Custom:RibbonSplitButton>
+                </Custom:RibbonQuickAccessToolBar>
+            </Custom:Ribbon.QuickAccessToolBar>
+            <Custom:Ribbon.ApplicationMenu>
+                <Custom:RibbonApplicationMenu>
+                    <Custom:RibbonApplicationMenuItem Header="تعریف کاربران" ImageSource="/img/44.png" Click="btn_showuser_click"/>
+                    <Custom:RibbonApplicationMenuItem Header="تعریف دسترسی کاربران" ImageSource="/img/advanced.tiff" Click="click_access_system_part"/>
+                    <Custom:RibbonApplicationMenuItem Header="تغییر کلمه عبور" ImageSource="/img/images.png" Click="btn_newpass_click" />
+                    <Custom:RibbonApplicationMenuItem  Header="تعریف اجزای سیستم" ImageSource="/img/ajza.png" Click="click_addsystem_part"/>
+                    <Custom:RibbonApplicationMenuItem Header="تعریف مشتری" ImageSource="/img/customer.png" Click="btn_showcustomer_click"/>
+                    <Custom:RibbonApplicationMenuItem Header="کنترل ورود وخروج کاربران" ImageSource="/img/login-512.png" Click="btnshow_Entre_Exit" />
+                    <Custom:RibbonApplicationMenuItem  Header="خروج" ImageSource="/img/exit.png" Click="btn_khorooj"/>
+
+                </Custom:RibbonApplicationMenu>
+            </Custom:Ribbon.ApplicationMenu>
+            <Custom:RibbonTab Header="محصولات" Height="100">
+                <Custom:RibbonGroup>
+                    <Custom:RibbonButton Label="نمایش کالاها" LargeImageSource="/img/product2.gif" Margin="10,0,0,0" Click="btnshow_product_click"/>
+
+
+                </Custom:RibbonGroup>
+                <Custom:RibbonGroup Header="بخش کالاها " Height="80" Margin="0,0,0,14 ">
+
+
+                    <Custom:RibbonButton Label="فروش" SmallImageSource="/img/nemudar.png" Click="new_cahrt_foroosh"/>
+                </Custom:RibbonGroup>
+            </Custom:RibbonTab>
+            <Custom:RibbonTab Header="فروش" Height="100">
+                <Custom:RibbonGroup>
+                    <Custom:RibbonButton Label="ثبت سفارش" LargeImageSource="/img/add-icon.png" Margin="10,0,0,0" Click="click_wininvoice"/>
+
+                </Custom:RibbonGroup>
+                <Custom:RibbonGroup Header="فاکتور " Height="80" Margin="0,0,0,14 ">
+                    <Custom:RibbonButton Label="مشاهده فاکتور" SmallImageSource="/img/13.png" Margin="0,0,10,15" Click="click_show_invoice"/>
+
+
+                    <Custom:RibbonButton Label="نمودارفروش" SmallImageSource="/img/nemudar.png" Click="new_cahrt_foroosh"/>
+                </Custom:RibbonGroup>
+            </Custom:RibbonTab>
+
+            <Custom:RibbonTab Header="گزارشات" Margin="0,0,0,-46">
+                <Custom:RibbonGroup>
+                    <Custom:RibbonButton Label="گزارشات پایه" LargeImageSource="/img/report_check.png" Margin="10,0,0,0" Click="btn_show_reportlist_click"/>
+
+                </Custom:RibbonGroup>
+                <Custom:RibbonGroup Header="فاکتور " Height="80" Margin="0,0,0,14 ">
+                    <Custom:RibbonButton Label="مشاهده فاکتور" SmallImageSource="/img/13.png" Margin="0,0,10,15" Click="click_show_invoice"/>
+
+                </Custom:RibbonGroup>
+            </Custom:RibbonTab>
+        </Custom:Ribbon>
+        <Image x:Name="image" Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="469" Margin="0,140,0,0" VerticalAlignment="Top" Width="1188" Source="/img/1.jpg" Stretch="Fill" Opacity="0.7"/>
+        <DockPanel Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="73" LastChildFill="False" Margin="0,536,0,0" VerticalAlignment="Top" Width="1188" RenderTransformOrigin="0.62,0.25" Opacity="0.4">
+            <DockPanel.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFCDDEF3" Offset="0"/>
+                    <GradientStop Color="#FFA1C5F0" Offset="1"/>
+                </LinearGradientBrush>
+            </DockPanel.Background>
+        </DockPanel>
+        <Label x:Name="label" Grid.ColumnSpan="2" Content="نام کاربر:" HorizontalAlignment="Left" Margin="1099,556,0,0" VerticalAlignment="Top" FlowDirection="RightToLeft" FontSize="16" FontFamily="B Yekan" Height="41" Width="66" Foreground="#FF5A10A4" Background="{x:Null}"/>
+        <Label x:Name="lbl_name" Grid.ColumnSpan="2" Content="... " HorizontalAlignment="Left" Margin="991,556,0,0" VerticalAlignment="Top" Width="102" FlowDirection="RightToLeft" FontFamily="B Yekan" FontSize="16" Foreground="#FFF51919"/>
+        <Label x:Name="label2" Grid.ColumnSpan="2" Content="نام خوانوادگی:" HorizontalAlignment="Left" Margin="871,559,0,0" VerticalAlignment="Top" FlowDirection="RightToLeft" Height="31" Width="105" FontSize="16" FontFamily="B Yekan" Foreground="#FF5B0264" Background="{x:Null}"/>
+        <Label x:Name="lbl_family" Grid.ColumnSpan="2" Content="..." HorizontalAlignment="Left" Margin="743,561,0,0" VerticalAlignment="Top" Height="35" Width="108" FlowDirection="RightToLeft" Foreground="#FFF51919" FontSize="16" FontFamily="B Yekan"/>
+        <Label x:Name="label4" Grid.ColumnSpan="2" Content="ساعت ورود:" HorizontalAlignment="Left" Margin="656,561,0,0" VerticalAlignment="Top" FlowDirection="RightToLeft" FontFamily="B Yekan" Foreground="#FF87116C" FontSize="16" />
+        <Label x:Name="lbl_time" Grid.ColumnSpan="2" Content="..." HorizontalAlignment="Left" Margin="472,563,0,0" VerticalAlignment="Top" HorizontalContentAlignment="Center" Foreground="#FFF51919" FontFamily="B Yekan" FontSize="16" Width="135"/>
+        <Label x:Name="label6" Grid.ColumnSpan="2" Content="سیستم فروش وانبارداری" HorizontalAlignment="Left" Margin="239,559,0,0" VerticalAlignment="Top" FontFamily="B Yekan" FontSize="16" Foreground="#FFFF0707"/>
+        <PersianDateControls:PersianDatePicker Name="calender" Visibility="Hidden" Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="100" Margin="291,268,0,0" VerticalAlignment="Top" Width="100"/>
+        <DockPanel Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="300" LastChildFill="False" Margin="880,150,0,0" VerticalAlignment="Top" Width="300"/>
+        <Rectangle Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="103" Margin="724,393,0,0" Stroke="#FF1768C9" VerticalAlignment="Top" Width="215" RadiusX="90" RadiusY="90">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFEAF4FB" Offset="0"/>
+                    <GradientStop Color="#FF3675CF" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+            <Rectangle.Effect>
+                <DropShadowEffect/>
+            </Rectangle.Effect>
+        </Rectangle>
+        <Rectangle Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="103" Margin="393,151,0,0" Stroke="#FF1768C9" VerticalAlignment="Top" Width="215" RadiusX="90" RadiusY="90">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFEAF4FB" Offset="0"/>
+                    <GradientStop Color="#FF3675CF" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+            <Rectangle.Effect>
+                <DropShadowEffect/>
+            </Rectangle.Effect>
+        </Rectangle>
+        <Rectangle Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="103" Margin="327,403,0,0" Stroke="#FF1768C9" VerticalAlignment="Top" Width="215" RadiusX="90" RadiusY="90">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFEAF4FB" Offset="0"/>
+                    <GradientStop Color="#FF3675CF" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+            <Rectangle.Effect>
+                <DropShadowEffect/>
+            </Rectangle.Effect>
+        </Rectangle>
+        <Label x:Name="label1" Grid.ColumnSpan="2" Content="تعداد کل فاکتورها" HorizontalAlignment="Left" Margin="793,409,0,0" VerticalAlignment="Top" FontFamily="B Yekan" Foreground="#FF168F31"/>
+        <Label x:Name="label1_Copy" Grid.ColumnSpan="2" Content="اخرین شماره فاکتور" HorizontalAlignment="Left" Margin="386,410,0,0" VerticalAlignment="Top" FontFamily="B Yekan" Width="102" Foreground="#FF168F31"/>
+        <Label x:Name="label1_Copy1" Grid.ColumnSpan="2" Content="پرفروش ترین  محصول" HorizontalAlignment="Left" Margin="440,161,0,0" VerticalAlignment="Top" FontFamily="B Yekan" Height="36" Foreground="#FF168F31"/>
+        <Label x:Name="lbl_total_invoice" Grid.ColumnSpan="2" Content="456456" HorizontalAlignment="Left" Margin="815,447,0,0" VerticalAlignment="Top" Width="60" FontFamily="B Yekan" HorizontalContentAlignment="Center" Foreground="#FFE22222" FontSize="16"/>
+        <Label x:Name="lbl_number_invoice" Grid.ColumnSpan="2" Content="54" HorizontalAlignment="Left" Margin="404,447,0,0" VerticalAlignment="Top" Width="60" FontFamily="B Yekan" HorizontalContentAlignment="Center" Foreground="#FFF02323" FontSize="16"/>
+        <Label x:Name="lbl_best_selleing_product" Grid.ColumnSpan="2" Content="کولا" HorizontalAlignment="Left" Margin="416,197,0,0" VerticalAlignment="Top" Width="166" FontFamily="B Yekan" HorizontalContentAlignment="Center" Foreground="#FFEC1C1C" FontSize="16"/>
+
+
+
+
+
+
+
+    </Grid>
+</Window>

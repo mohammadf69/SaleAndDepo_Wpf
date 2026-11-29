@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="foroosh.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="foroosh_smswebservice_SendReceive" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ip.sms.ir/ws/SendReceive.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

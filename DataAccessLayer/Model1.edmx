@@ -1,0 +1,1702 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="anbarzamzamModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="customers">
+          <Key>
+            <PropertyRef Name="customerid" />
+          </Key>
+          <Property Name="customerid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="customername" Type="varchar" MaxLength="100" />
+          <Property Name="customertel" Type="varchar" MaxLength="11" />
+          <Property Name="customeraddress" Type="varchar(max)" />
+          <Property Name="startdate" Type="varchar" MaxLength="20" />
+          <Property Name="userid" Type="int" Nullable="false" />
+          <Property Name="customeractive" Type="tinyint" />
+        </EntityType>
+        <EntityType Name="DateHistory">
+          <Key>
+            <PropertyRef Name="DateHistoryID" />
+          </Key>
+          <Property Name="DateHistoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TableName" Type="varchar" MaxLength="150" />
+          <Property Name="ID" Type="int" />
+          <Property Name="ModifyDate" Type="datetime" />
+          <Property Name="AtionType" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="inventory">
+          <Key>
+            <PropertyRef Name="inventoryid" />
+          </Key>
+          <Property Name="inventoryid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="inventorycount" Type="bigint" Nullable="false" />
+          <Property Name="inventorydate" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="inventorydesc" Type="text" Nullable="false" />
+          <Property Name="inventoryshift" Type="tinyint" Nullable="false" />
+          <Property Name="userid" Type="int" Nullable="false" />
+          <Property Name="productid" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="invoice">
+          <Key>
+            <PropertyRef Name="invoiceid" />
+          </Key>
+          <Property Name="invoiceid" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="invoicedate" Type="nvarchar" MaxLength="30" />
+          <Property Name="invoiceprice" Type="bigint" />
+          <Property Name="invoicedesc" Type="text" />
+          <Property Name="customerid" Type="int" />
+          <Property Name="userid" Type="int" />
+          <Property Name="invoiceprice_purch" Type="bigint" />
+          <Property Name="invoicetype" Type="tinyint" />
+        </EntityType>
+        <EntityType Name="invoiceitem">
+          <Key>
+            <PropertyRef Name="invoiceitemid" />
+          </Key>
+          <Property Name="invoiceitemid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="invoiceitemcount" Type="bigint" />
+          <Property Name="productid" Type="int" />
+          <Property Name="invoiceitemfeecell" Type="bigint" />
+          <Property Name="invoiceitempurchfee" Type="bigint" />
+          <Property Name="invoiceid" Type="bigint" />
+          <Property Name="unit" Type="tinyint" />
+        </EntityType>
+        <EntityType Name="product">
+          <Key>
+            <PropertyRef Name="ProductID" />
+          </Key>
+          <Property Name="ProductID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ProductDescription" Type="text" />
+          <Property Name="ProductLastFee" Type="bigint" Nullable="false" />
+          <Property Name="ProductLastSuply" Type="int" Nullable="false" />
+          <Property Name="PrductImage" Type="image" />
+          <Property Name="ProductStartDate" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="productactive" Type="tinyint" />
+          <Property Name="lastfeepurch" Type="bigint" />
+          <Property Name="unit" Type="tinyint" />
+        </EntityType>
+        <EntityType Name="productprice">
+          <Key>
+            <PropertyRef Name="productpriceid" />
+          </Key>
+          <Property Name="productpriceid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="productpricepurch" Type="bigint" Nullable="false" />
+          <Property Name="productpricesell" Type="bigint" Nullable="false" />
+          <Property Name="productpricedate" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="productpricedesc" Type="text" />
+          <Property Name="productid" Type="int" Nullable="false" />
+          <Property Name="userid" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="system_part">
+          <Key>
+            <PropertyRef Name="systempart_id" />
+          </Key>
+          <Property Name="systempart_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="systempart_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="systempart_detail" Type="nvarchar" MaxLength="200" />
+          <Property Name="systempart_level" Type="int" />
+        </EntityType>
+        <EntityType Name="user_access">
+          <Key>
+            <PropertyRef Name="useraccessid" />
+          </Key>
+          <Property Name="useraccessid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="userid" Type="int" />
+          <Property Name="systempartid" Type="int" />
+        </EntityType>
+        <EntityType Name="UserLog">
+          <Key>
+            <PropertyRef Name="UserLog" />
+          </Key>
+          <Property Name="UserLog" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ComputerName" Type="varchar" MaxLength="150" />
+          <Property Name="IPAddress" Type="varchar" MaxLength="50" />
+          <Property Name="InterDateTime" Type="varchar" MaxLength="50" />
+          <Property Name="ExitDateTime" Type="varchar" MaxLength="50" />
+          <Property Name="UserID" Type="int" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="userid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" />
+          <Property Name="userfamily" Type="nvarchar" MaxLength="50" />
+          <Property Name="usertell" Type="nvarchar" MaxLength="11" />
+          <Property Name="userusername" Type="nvarchar" MaxLength="50" />
+          <Property Name="userpassword" Type="nvarchar" MaxLength="128" />
+          <Property Name="userage" Type="tinyint" />
+          <Property Name="usergender" Type="tinyint" />
+          <Property Name="useractive" Type="tinyint" />
+          <Property Name="userstartdate" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_customers' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_customers">
+          <Key>
+            <PropertyRef Name="customerid" />
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="customerid" Type="int" Nullable="false" />
+          <Property Name="customername" Type="varchar" MaxLength="100" />
+          <Property Name="customertel" Type="varchar" MaxLength="11" />
+          <Property Name="customeraddress" Type="varchar(max)" />
+          <Property Name="startdate" Type="varchar" MaxLength="20" />
+          <Property Name="userid" Type="int" Nullable="false" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" />
+          <Property Name="userfamily" Type="nvarchar" MaxLength="50" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="101" />
+          <Property Name="customeractive" Type="tinyint" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_inventory' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_inventory">
+          <Key>
+            <PropertyRef Name="inventoryid" />
+            <PropertyRef Name="inventorycount" />
+            <PropertyRef Name="inventorydate" />
+            <PropertyRef Name="inventorydesc" />
+            <PropertyRef Name="inventoryshift" />
+            <PropertyRef Name="userid" />
+            <PropertyRef Name="productid" />
+          </Key>
+          <Property Name="inventoryid" Type="int" Nullable="false" />
+          <Property Name="inventorycount" Type="bigint" Nullable="false" />
+          <Property Name="inventorydate" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="inventorydesc" Type="text" Nullable="false" />
+          <Property Name="inventoryshift" Type="tinyint" Nullable="false" />
+          <Property Name="userid" Type="int" Nullable="false" />
+          <Property Name="productid" Type="int" Nullable="false" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" />
+          <Property Name="userfamily" Type="nvarchar" MaxLength="50" />
+          <Property Name="ProductName" Type="varchar" MaxLength="100" />
+          <Property Name="shifwork" Type="varchar" MaxLength="3" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="101" />
+          <Property Name="status" Type="varchar" MaxLength="13" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_invoice' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_invoice">
+          <Key>
+            <PropertyRef Name="invoiceid" />
+          </Key>
+          <Property Name="invoiceprice_purch" Type="bigint" />
+          <Property Name="userid" Type="int" />
+          <Property Name="customerid" Type="int" />
+          <Property Name="invoicedesc" Type="text" />
+          <Property Name="invoiceprice" Type="bigint" />
+          <Property Name="invoicedate" Type="nvarchar" MaxLength="30" />
+          <Property Name="invoiceid" Type="bigint" Nullable="false" />
+          <Property Name="customername" Type="varchar" MaxLength="100" />
+          <Property Name="customertel" Type="varchar" MaxLength="11" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" />
+          <Property Name="userfamily" Type="nvarchar" MaxLength="50" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="101" />
+          <Property Name="customeraddress" Type="varchar(max)" />
+          <Property Name="invoicetype" Type="tinyint" />
+          <Property Name="invoicetypefarsi" Type="varchar" MaxLength="6" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_invoiceitem' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_invoiceitem">
+          <Key>
+            <PropertyRef Name="invoiceitemid" />
+            <PropertyRef Name="ProductName" />
+          </Key>
+          <Property Name="invoiceitemid" Type="int" Nullable="false" />
+          <Property Name="invoiceitemcount" Type="bigint" />
+          <Property Name="productid" Type="int" />
+          <Property Name="invoiceitemfeecell" Type="bigint" />
+          <Property Name="invoiceitempurchfee" Type="bigint" />
+          <Property Name="invoiceid" Type="bigint" />
+          <Property Name="ProductName" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_procuct' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_procuct">
+          <Key>
+            <PropertyRef Name="ProductID" />
+            <PropertyRef Name="ProductName" />
+            <PropertyRef Name="ProductLastFee" />
+            <PropertyRef Name="ProductLastSuply" />
+            <PropertyRef Name="ProductStartDate" />
+          </Key>
+          <Property Name="ProductID" Type="int" Nullable="false" />
+          <Property Name="ProductName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ProductDescription" Type="text" />
+          <Property Name="ProductLastFee" Type="bigint" Nullable="false" />
+          <Property Name="ProductLastSuply" Type="int" Nullable="false" />
+          <Property Name="PrductImage" Type="image" />
+          <Property Name="ProductStartDate" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" />
+          <Property Name="userfamily" Type="nvarchar" MaxLength="50" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="101" />
+          <Property Name="productactive" Type="tinyint" />
+          <Property Name="lastfeepurch" Type="bigint" />
+          <Property Name="unit" Type="tinyint" />
+          <Property Name="unitfarsi" Type="varchar" MaxLength="6" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_productprice' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_productprice">
+          <Key>
+            <PropertyRef Name="productpriceid" />
+            <PropertyRef Name="productpricepurch" />
+            <PropertyRef Name="productpricesell" />
+            <PropertyRef Name="productpricedate" />
+            <PropertyRef Name="productid" />
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="productpriceid" Type="int" Nullable="false" />
+          <Property Name="productpricepurch" Type="bigint" Nullable="false" />
+          <Property Name="productpricesell" Type="bigint" Nullable="false" />
+          <Property Name="productpricedate" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="productpricedesc" Type="text" />
+          <Property Name="productid" Type="int" Nullable="false" />
+          <Property Name="userid" Type="int" Nullable="false" />
+          <Property Name="ProductName" Type="varchar" MaxLength="100" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" />
+          <Property Name="userfamily" Type="nvarchar" MaxLength="50" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="101" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_sysytem' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_sysytem">
+          <Key>
+            <PropertyRef Name="systempart_id" />
+          </Key>
+          <Property Name="systempart_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="systempart_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="systempart_detail" Type="nvarchar" MaxLength="200" />
+          <Property Name="systempart_level" Type="int" />
+          <Property Name="countchild" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_UserLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_UserLog">
+          <Key>
+            <PropertyRef Name="UserLog" />
+          </Key>
+          <Property Name="UserLog" Type="int" Nullable="false" />
+          <Property Name="ComputerName" Type="varchar" MaxLength="150" />
+          <Property Name="IPAddress" Type="varchar" MaxLength="50" />
+          <Property Name="InterDateTime" Type="varchar" MaxLength="50" />
+          <Property Name="ExitDateTime" Type="varchar" MaxLength="50" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" />
+          <Property Name="userfamily" Type="nvarchar" MaxLength="50" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="101" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'anbarzamzam.dbo.vw_users' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_users">
+          <Key>
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="userid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" />
+          <Property Name="userfamily" Type="nvarchar" MaxLength="50" />
+          <Property Name="usertell" Type="nvarchar" MaxLength="11" />
+          <Property Name="userusername" Type="nvarchar" MaxLength="50" />
+          <Property Name="userpassword" Type="nvarchar" MaxLength="128" />
+          <Property Name="userage" Type="tinyint" />
+          <Property Name="usergender" Type="tinyint" />
+          <Property Name="useractive" Type="tinyint" />
+          <Property Name="userstartdate" Type="nvarchar" MaxLength="20" />
+          <Property Name="usergenderfarsi" Type="varchar" MaxLength="4" />
+          <Property Name="usergenderactive" Type="varchar" MaxLength="7" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="101" />
+        </EntityType>
+        <Association Name="FK_customer_userIdD">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="customers" Type="Self.customers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="customers">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_UserID">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="inventory" Type="Self.inventory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="inventory">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Invetory_ProductID">
+          <End Role="product" Type="Self.product" Multiplicity="1" />
+          <End Role="inventory" Type="Self.inventory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="inventory">
+              <PropertyRef Name="productid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_invoice_customerid">
+          <End Role="customers" Type="Self.customers" Multiplicity="0..1" />
+          <End Role="invoice" Type="Self.invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="customers">
+              <PropertyRef Name="customerid" />
+            </Principal>
+            <Dependent Role="invoice">
+              <PropertyRef Name="customerid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_invoice_userid">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="invoice" Type="Self.invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="invoice">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_invoiceid_invoiceitem">
+          <End Role="invoice" Type="Self.invoice" Multiplicity="0..1" />
+          <End Role="invoiceitem" Type="Self.invoiceitem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="invoice">
+              <PropertyRef Name="invoiceid" />
+            </Principal>
+            <Dependent Role="invoiceitem">
+              <PropertyRef Name="invoiceid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_product_userID">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="product" Type="Self.product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="product">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_productid_invoiceitem">
+          <End Role="product" Type="Self.product" Multiplicity="0..1" />
+          <End Role="invoiceitem" Type="Self.invoiceitem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="invoiceitem">
+              <PropertyRef Name="productid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_productprice_product">
+          <End Role="product" Type="Self.product" Multiplicity="1" />
+          <End Role="productprice" Type="Self.productprice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="productprice">
+              <PropertyRef Name="productid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_productprice_userid">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="productprice" Type="Self.productprice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="productprice">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_syspart">
+          <End Role="system_part" Type="Self.system_part" Multiplicity="0..1" />
+          <End Role="user_access" Type="Self.user_access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="system_part">
+              <PropertyRef Name="systempart_id" />
+            </Principal>
+            <Dependent Role="user_access">
+              <PropertyRef Name="systempartid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_user_accessid">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="user_access" Type="Self.user_access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="user_access">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserLog_UserID">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="UserLog" Type="Self.UserLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="UserLog">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="sp_customername_foroosh" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_Del_UserAccess" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="userid" Type="int" Mode="In" />
+          <Parameter Name="systempartid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_foroosh_chart" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_ins_product" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="productname" Type="varchar" Mode="In" />
+          <Parameter Name="ProductDescription" Type="text" Mode="In" />
+          <Parameter Name="PrductImage" Type="image" Mode="In" />
+          <Parameter Name="ProductStartDate" Type="varchar" Mode="In" />
+          <Parameter Name="UserID" Type="int" Mode="In" />
+          <Parameter Name="productactive" Type="tinyint" Mode="In" />
+          <Parameter Name="unit" Type="tinyint" Mode="In" />
+        </Function>
+        <Function Name="sp_porfroosh_kala" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_producename_chart" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_Product_Update2" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="productid" Type="int" Mode="In" />
+          <Parameter Name="productname" Type="nvarchar" Mode="In" />
+          <Parameter Name="productdesc" Type="nvarchar" Mode="In" />
+          <Parameter Name="productactive" Type="tinyint" Mode="In" />
+          <Parameter Name="unit" Type="tinyint" Mode="In" />
+        </Function>
+        <Function Name="sp_update_exittime" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserID" Type="int" Mode="In" />
+          <Parameter Name="ExitDateTime" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_update_product" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="prductid" Type="int" Mode="In" />
+          <Parameter Name="productname" Type="varchar" Mode="In" />
+          <Parameter Name="productdesc" Type="varchar" Mode="In" />
+          <Parameter Name="productactive" Type="tinyint" Mode="In" />
+          <Parameter Name="productimage" Type="image" Mode="In" />
+          <Parameter Name="unit" Type="tinyint" Mode="In" />
+        </Function>
+        <Function Name="sp_update_product_laststock" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="inventorycount" Type="bigint" Mode="In" />
+          <Parameter Name="productid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_updatefee_product" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="productid" Type="int" Mode="In" />
+          <Parameter Name="productlastfee" Type="int" Mode="In" />
+          <Parameter Name="productlastpurchfee" Type="bigint" Mode="In" />
+        </Function>
+        <Function Name="sp_updateinv_product" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="inventorycount" Type="bigint" Mode="In" />
+          <Parameter Name="productid" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="anbarzamzamModelStoreContainer">
+          <EntitySet Name="customers" EntityType="Self.customers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DateHistory" EntityType="Self.DateHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="inventory" EntityType="Self.inventory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="invoice" EntityType="Self.invoice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="invoiceitem" EntityType="Self.invoiceitem" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="product" EntityType="Self.product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="productprice" EntityType="Self.productprice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="system_part" EntityType="Self.system_part" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="user_access" EntityType="Self.user_access" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserLog" EntityType="Self.UserLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vw_customers" EntityType="Self.vw_customers" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_customers].[customerid] AS [customerid], 
+    [vw_customers].[customername] AS [customername], 
+    [vw_customers].[customertel] AS [customertel], 
+    [vw_customers].[customeraddress] AS [customeraddress], 
+    [vw_customers].[startdate] AS [startdate], 
+    [vw_customers].[userid] AS [userid], 
+    [vw_customers].[username] AS [username], 
+    [vw_customers].[userfamily] AS [userfamily], 
+    [vw_customers].[fullname] AS [fullname], 
+    [vw_customers].[customeractive] AS [customeractive]
+    FROM [dbo].[vw_customers] AS [vw_customers]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_inventory" EntityType="Self.vw_inventory" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_inventory].[inventoryid] AS [inventoryid], 
+    [vw_inventory].[inventorycount] AS [inventorycount], 
+    [vw_inventory].[inventorydate] AS [inventorydate], 
+    [vw_inventory].[inventorydesc] AS [inventorydesc], 
+    [vw_inventory].[inventoryshift] AS [inventoryshift], 
+    [vw_inventory].[userid] AS [userid], 
+    [vw_inventory].[productid] AS [productid], 
+    [vw_inventory].[username] AS [username], 
+    [vw_inventory].[userfamily] AS [userfamily], 
+    [vw_inventory].[ProductName] AS [ProductName], 
+    [vw_inventory].[shifwork] AS [shifwork], 
+    [vw_inventory].[fullname] AS [fullname], 
+    [vw_inventory].[status] AS [status]
+    FROM [dbo].[vw_inventory] AS [vw_inventory]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_invoice" EntityType="Self.vw_invoice" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_invoice].[invoiceprice_purch] AS [invoiceprice_purch], 
+    [vw_invoice].[userid] AS [userid], 
+    [vw_invoice].[customerid] AS [customerid], 
+    [vw_invoice].[invoicedesc] AS [invoicedesc], 
+    [vw_invoice].[invoiceprice] AS [invoiceprice], 
+    [vw_invoice].[invoicedate] AS [invoicedate], 
+    [vw_invoice].[invoiceid] AS [invoiceid], 
+    [vw_invoice].[customername] AS [customername], 
+    [vw_invoice].[customertel] AS [customertel], 
+    [vw_invoice].[username] AS [username], 
+    [vw_invoice].[userfamily] AS [userfamily], 
+    [vw_invoice].[fullname] AS [fullname], 
+    [vw_invoice].[customeraddress] AS [customeraddress], 
+    [vw_invoice].[invoicetype] AS [invoicetype], 
+    [vw_invoice].[invoicetypefarsi] AS [invoicetypefarsi]
+    FROM [dbo].[vw_invoice] AS [vw_invoice]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_invoiceitem" EntityType="Self.vw_invoiceitem" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_invoiceitem].[invoiceitemid] AS [invoiceitemid], 
+    [vw_invoiceitem].[invoiceitemcount] AS [invoiceitemcount], 
+    [vw_invoiceitem].[productid] AS [productid], 
+    [vw_invoiceitem].[invoiceitemfeecell] AS [invoiceitemfeecell], 
+    [vw_invoiceitem].[invoiceitempurchfee] AS [invoiceitempurchfee], 
+    [vw_invoiceitem].[invoiceid] AS [invoiceid], 
+    [vw_invoiceitem].[ProductName] AS [ProductName]
+    FROM [dbo].[vw_invoiceitem] AS [vw_invoiceitem]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_procuct" EntityType="Self.vw_procuct" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_procuct].[ProductID] AS [ProductID], 
+    [vw_procuct].[ProductName] AS [ProductName], 
+    [vw_procuct].[ProductDescription] AS [ProductDescription], 
+    [vw_procuct].[ProductLastFee] AS [ProductLastFee], 
+    [vw_procuct].[ProductLastSuply] AS [ProductLastSuply], 
+    [vw_procuct].[PrductImage] AS [PrductImage], 
+    [vw_procuct].[ProductStartDate] AS [ProductStartDate], 
+    [vw_procuct].[UserID] AS [UserID], 
+    [vw_procuct].[username] AS [username], 
+    [vw_procuct].[userfamily] AS [userfamily], 
+    [vw_procuct].[fullname] AS [fullname], 
+    [vw_procuct].[productactive] AS [productactive], 
+    [vw_procuct].[lastfeepurch] AS [lastfeepurch], 
+    [vw_procuct].[unit] AS [unit], 
+    [vw_procuct].[unitfarsi] AS [unitfarsi]
+    FROM [dbo].[vw_procuct] AS [vw_procuct]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_productprice" EntityType="Self.vw_productprice" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_productprice].[productpriceid] AS [productpriceid], 
+    [vw_productprice].[productpricepurch] AS [productpricepurch], 
+    [vw_productprice].[productpricesell] AS [productpricesell], 
+    [vw_productprice].[productpricedate] AS [productpricedate], 
+    [vw_productprice].[productpricedesc] AS [productpricedesc], 
+    [vw_productprice].[productid] AS [productid], 
+    [vw_productprice].[userid] AS [userid], 
+    [vw_productprice].[ProductName] AS [ProductName], 
+    [vw_productprice].[username] AS [username], 
+    [vw_productprice].[userfamily] AS [userfamily], 
+    [vw_productprice].[fullname] AS [fullname]
+    FROM [dbo].[vw_productprice] AS [vw_productprice]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_sysytem" EntityType="Self.vw_sysytem" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_sysytem].[systempart_id] AS [systempart_id], 
+    [vw_sysytem].[systempart_name] AS [systempart_name], 
+    [vw_sysytem].[systempart_detail] AS [systempart_detail], 
+    [vw_sysytem].[systempart_level] AS [systempart_level], 
+    [vw_sysytem].[countchild] AS [countchild]
+    FROM [dbo].[vw_sysytem] AS [vw_sysytem]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_UserLog" EntityType="Self.vw_UserLog" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_UserLog].[UserLog] AS [UserLog], 
+    [vw_UserLog].[ComputerName] AS [ComputerName], 
+    [vw_UserLog].[IPAddress] AS [IPAddress], 
+    [vw_UserLog].[InterDateTime] AS [InterDateTime], 
+    [vw_UserLog].[ExitDateTime] AS [ExitDateTime], 
+    [vw_UserLog].[UserID] AS [UserID], 
+    [vw_UserLog].[username] AS [username], 
+    [vw_UserLog].[userfamily] AS [userfamily], 
+    [vw_UserLog].[fullname] AS [fullname]
+    FROM [dbo].[vw_UserLog] AS [vw_UserLog]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_users" EntityType="Self.vw_users" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_users].[userid] AS [userid], 
+    [vw_users].[username] AS [username], 
+    [vw_users].[userfamily] AS [userfamily], 
+    [vw_users].[usertell] AS [usertell], 
+    [vw_users].[userusername] AS [userusername], 
+    [vw_users].[userpassword] AS [userpassword], 
+    [vw_users].[userage] AS [userage], 
+    [vw_users].[usergender] AS [usergender], 
+    [vw_users].[useractive] AS [useractive], 
+    [vw_users].[userstartdate] AS [userstartdate], 
+    [vw_users].[usergenderfarsi] AS [usergenderfarsi], 
+    [vw_users].[usergenderactive] AS [usergenderactive], 
+    [vw_users].[fullname] AS [fullname]
+    FROM [dbo].[vw_users] AS [vw_users]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_customer_userIdD" Association="Self.FK_customer_userIdD">
+            <End Role="users" EntitySet="users" />
+            <End Role="customers" EntitySet="customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_UserID" Association="Self.FK_Inventory_UserID">
+            <End Role="users" EntitySet="users" />
+            <End Role="inventory" EntitySet="inventory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Invetory_ProductID" Association="Self.FK_Invetory_ProductID">
+            <End Role="product" EntitySet="product" />
+            <End Role="inventory" EntitySet="inventory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_invoice_customerid" Association="Self.FK_invoice_customerid">
+            <End Role="customers" EntitySet="customers" />
+            <End Role="invoice" EntitySet="invoice" />
+          </AssociationSet>
+          <AssociationSet Name="fk_invoice_userid" Association="Self.fk_invoice_userid">
+            <End Role="users" EntitySet="users" />
+            <End Role="invoice" EntitySet="invoice" />
+          </AssociationSet>
+          <AssociationSet Name="fk_invoiceid_invoiceitem" Association="Self.fk_invoiceid_invoiceitem">
+            <End Role="invoice" EntitySet="invoice" />
+            <End Role="invoiceitem" EntitySet="invoiceitem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_product_userID" Association="Self.FK_product_userID">
+            <End Role="users" EntitySet="users" />
+            <End Role="product" EntitySet="product" />
+          </AssociationSet>
+          <AssociationSet Name="fk_productid_invoiceitem" Association="Self.fk_productid_invoiceitem">
+            <End Role="product" EntitySet="product" />
+            <End Role="invoiceitem" EntitySet="invoiceitem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_productprice_product" Association="Self.FK_productprice_product">
+            <End Role="product" EntitySet="product" />
+            <End Role="productprice" EntitySet="productprice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_productprice_userid" Association="Self.FK_productprice_userid">
+            <End Role="users" EntitySet="users" />
+            <End Role="productprice" EntitySet="productprice" />
+          </AssociationSet>
+          <AssociationSet Name="fk_syspart" Association="Self.fk_syspart">
+            <End Role="system_part" EntitySet="system_part" />
+            <End Role="user_access" EntitySet="user_access" />
+          </AssociationSet>
+          <AssociationSet Name="fk_user_accessid" Association="Self.fk_user_accessid">
+            <End Role="users" EntitySet="users" />
+            <End Role="user_access" EntitySet="user_access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserLog_UserID" Association="Self.FK_UserLog_UserID">
+            <End Role="users" EntitySet="users" />
+            <End Role="UserLog" EntitySet="UserLog" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="anbarzamzamModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="anbarzamzamEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="users" EntityType="anbarzamzamModel.user" />
+          <EntitySet Name="vw_users" EntityType="anbarzamzamModel.vw_users" />
+          <EntitySet Name="products" EntityType="anbarzamzamModel.product" />
+          <EntitySet Name="vw_procuct" EntityType="anbarzamzamModel.vw_procuct" />
+          <AssociationSet Name="FK_product_userID" Association="anbarzamzamModel.FK_product_userID">
+            <End Role="user" EntitySet="users" />
+            <End Role="product" EntitySet="products" />
+          </AssociationSet>
+          <EntitySet Name="productprices" EntityType="anbarzamzamModel.productprice" />
+          <EntitySet Name="vw_productprice" EntityType="anbarzamzamModel.vw_productprice" />
+          <AssociationSet Name="FK_productprice_product" Association="anbarzamzamModel.FK_productprice_product">
+            <End Role="product" EntitySet="products" />
+            <End Role="productprice" EntitySet="productprices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_productprice_userid" Association="anbarzamzamModel.FK_productprice_userid">
+            <End Role="user" EntitySet="users" />
+            <End Role="productprice" EntitySet="productprices" />
+          </AssociationSet>
+          <EntitySet Name="inventories" EntityType="anbarzamzamModel.inventory" />
+          <AssociationSet Name="FK_Inventory_UserID" Association="anbarzamzamModel.FK_Inventory_UserID">
+            <End Role="user" EntitySet="users" />
+            <End Role="inventory" EntitySet="inventories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Invetory_ProductID" Association="anbarzamzamModel.FK_Invetory_ProductID">
+            <End Role="product" EntitySet="products" />
+            <End Role="inventory" EntitySet="inventories" />
+          </AssociationSet>
+          <EntitySet Name="vw_inventory" EntityType="anbarzamzamModel.vw_inventory" />
+          <FunctionImport Name="sp_ins_product">
+            <Parameter Name="productname" Mode="In" Type="String" />
+            <Parameter Name="ProductDescription" Mode="In" Type="String" />
+            <Parameter Name="PrductImage" Mode="In" Type="Binary" />
+            <Parameter Name="ProductStartDate" Mode="In" Type="String" />
+            <Parameter Name="UserID" Mode="In" Type="Int32" />
+            <Parameter Name="productactive" Mode="In" Type="Byte" />
+            <Parameter Name="unit" Mode="In" Type="Byte" />
+          </FunctionImport>
+          <FunctionImport Name="sp_updatefee_product">
+            <Parameter Name="productid" Mode="In" Type="Int32" />
+            <Parameter Name="productlastfee" Mode="In" Type="Int32" />
+            <Parameter Name="productlastpurchfee" Mode="In" Type="Int64" />
+          </FunctionImport>
+          <FunctionImport Name="sp_updateinv_product">
+            <Parameter Name="inventorycount" Mode="In" Type="Int64" />
+            <Parameter Name="productid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="UserLogs" EntityType="anbarzamzamModel.UserLog" />
+          <AssociationSet Name="FK_UserLog_UserID" Association="anbarzamzamModel.FK_UserLog_UserID">
+            <End Role="user" EntitySet="users" />
+            <End Role="UserLog" EntitySet="UserLogs" />
+          </AssociationSet>
+          <FunctionImport Name="sp_update_exittime">
+            <Parameter Name="UserID" Mode="In" Type="Int32" />
+            <Parameter Name="ExitDateTime" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="vw_UserLog" EntityType="anbarzamzamModel.vw_UserLog" />
+          <FunctionImport Name="sp_update_product">
+            <Parameter Name="prductid" Mode="In" Type="Int32" />
+            <Parameter Name="productname" Mode="In" Type="String" />
+            <Parameter Name="productdesc" Mode="In" Type="String" />
+            <Parameter Name="productactive" Mode="In" Type="Byte" />
+            <Parameter Name="productimage" Mode="In" Type="Binary" />
+            <Parameter Name="unit" Mode="In" Type="Byte" />
+          </FunctionImport>
+          <EntitySet Name="DateHistories" EntityType="anbarzamzamModel.DateHistory" />
+          <EntitySet Name="customers" EntityType="anbarzamzamModel.customer" />
+          <AssociationSet Name="FK_customer_userIdD" Association="anbarzamzamModel.FK_customer_userIdD">
+            <End Role="user" EntitySet="users" />
+            <End Role="customer" EntitySet="customers" />
+          </AssociationSet>
+          <EntitySet Name="vw_customers" EntityType="anbarzamzamModel.vw_customers" />
+          <FunctionImport Name="sp_Product_Update2">
+            <Parameter Name="productid" Mode="In" Type="Int32" />
+            <Parameter Name="productname" Mode="In" Type="String" />
+            <Parameter Name="productdesc" Mode="In" Type="String" />
+            <Parameter Name="productactive" Mode="In" Type="Byte" />
+            <Parameter Name="unit" Mode="In" Type="Byte" />
+          </FunctionImport>
+          <EntitySet Name="invoices" EntityType="anbarzamzamModel.invoice" />
+          <AssociationSet Name="FK_invoice_customerid" Association="anbarzamzamModel.FK_invoice_customerid">
+            <End Role="customer" EntitySet="customers" />
+            <End Role="invoice" EntitySet="invoices" />
+          </AssociationSet>
+          <AssociationSet Name="fk_invoice_userid" Association="anbarzamzamModel.fk_invoice_userid">
+            <End Role="user" EntitySet="users" />
+            <End Role="invoice" EntitySet="invoices" />
+          </AssociationSet>
+          <EntitySet Name="vw_invoiceitem" EntityType="anbarzamzamModel.vw_invoiceitem" />
+          <FunctionImport Name="sp_update_product_laststock">
+            <Parameter Name="inventorycount" Mode="In" Type="Int64" />
+            <Parameter Name="productid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="invoiceitems" EntityType="anbarzamzamModel.invoiceitem" />
+          <AssociationSet Name="fk_invoiceid_invoiceitem" Association="anbarzamzamModel.fk_invoiceid_invoiceitem">
+            <End Role="invoice" EntitySet="invoices" />
+            <End Role="invoiceitem" EntitySet="invoiceitems" />
+          </AssociationSet>
+          <AssociationSet Name="fk_productid_invoiceitem" Association="anbarzamzamModel.fk_productid_invoiceitem">
+            <End Role="product" EntitySet="products" />
+            <End Role="invoiceitem" EntitySet="invoiceitems" />
+          </AssociationSet>
+          <EntitySet Name="vw_invoice" EntityType="anbarzamzamModel.vw_invoice" />
+          <FunctionImport Name="sp_foroosh_chart" ReturnType="Collection(anbarzamzamModel.sp_foroosh_chart_Result)" />
+          <FunctionImport Name="sp_customername_foroosh" ReturnType="Collection(anbarzamzamModel.sp_customername_foroosh_Result)" />
+          <FunctionImport Name="sp_producename_chart" ReturnType="Collection(anbarzamzamModel.sp_producename_chart_Result)" />
+          <FunctionImport Name="sp_best_selling_product" ReturnType="Collection(anbarzamzamModel.sp_best_selling_product_Result)" />
+          <FunctionImport Name="sp_porfroosh_kala" ReturnType="Collection(anbarzamzamModel.sp_porfroosh_kala_Result)" />
+          <EntitySet Name="system_part" EntityType="anbarzamzamModel.system_part" />
+          <EntitySet Name="vw_sysytem" EntityType="anbarzamzamModel.vw_sysytem" />
+          <EntitySet Name="user_access" EntityType="anbarzamzamModel.user_access" />
+          <AssociationSet Name="fk_syspart" Association="anbarzamzamModel.fk_syspart">
+            <End Role="system_part" EntitySet="system_part" />
+            <End Role="user_access" EntitySet="user_access" />
+          </AssociationSet>
+          <AssociationSet Name="fk_user_accessid" Association="anbarzamzamModel.fk_user_accessid">
+            <End Role="user" EntitySet="users" />
+            <End Role="user_access" EntitySet="user_access" />
+          </AssociationSet>
+          <FunctionImport Name="sp_Del_UserAccess">
+            <Parameter Name="userid" Mode="In" Type="Int32" />
+            <Parameter Name="systempartid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          </EntityContainer>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="userid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userfamily" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="usertell" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="userusername" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userpassword" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="userage" Type="Byte" />
+          <Property Name="usergender" Type="Byte" />
+          <Property Name="useractive" Type="Byte" />
+          <Property Name="userstartdate" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="products" Relationship="anbarzamzamModel.FK_product_userID" FromRole="user" ToRole="product" />
+          <NavigationProperty Name="productprices" Relationship="anbarzamzamModel.FK_productprice_userid" FromRole="user" ToRole="productprice" />
+          <NavigationProperty Name="inventories" Relationship="anbarzamzamModel.FK_Inventory_UserID" FromRole="user" ToRole="inventory" />
+          <NavigationProperty Name="UserLogs" Relationship="anbarzamzamModel.FK_UserLog_UserID" FromRole="user" ToRole="UserLog" />
+          <NavigationProperty Name="customers" Relationship="anbarzamzamModel.FK_customer_userIdD" FromRole="user" ToRole="customer" />
+          <NavigationProperty Name="invoices" Relationship="anbarzamzamModel.fk_invoice_userid" FromRole="user" ToRole="invoice" />
+          <NavigationProperty Name="user_access" Relationship="anbarzamzamModel.fk_user_accessid" FromRole="user" ToRole="user_access" />
+        </EntityType>
+        <EntityType Name="vw_users">
+          <Key>
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="userid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userfamily" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="usertell" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="userusername" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userpassword" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="userage" Type="Byte" />
+          <Property Name="usergender" Type="Byte" />
+          <Property Name="useractive" Type="Byte" />
+          <Property Name="userstartdate" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="usergenderfarsi" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="usergenderactive" Type="String" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="fullname" Type="String" MaxLength="101" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="product">
+          <Key>
+            <PropertyRef Name="ProductID" />
+          </Key>
+          <Property Name="ProductID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ProductDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ProductLastFee" Type="Int64" Nullable="false" />
+          <Property Name="ProductLastSuply" Type="Int32" Nullable="false" />
+          <Property Name="PrductImage" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="ProductStartDate" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UserID" Type="Int32" />
+          <NavigationProperty Name="user" Relationship="anbarzamzamModel.FK_product_userID" FromRole="product" ToRole="user" />
+          <NavigationProperty Name="productprices" Relationship="anbarzamzamModel.FK_productprice_product" FromRole="product" ToRole="productprice" />
+          <NavigationProperty Name="inventories" Relationship="anbarzamzamModel.FK_Invetory_ProductID" FromRole="product" ToRole="inventory" />
+          <Property Name="productactive" Type="Byte" />
+          <Property Name="lastfeepurch" Type="Int64" />
+          <NavigationProperty Name="invoiceitems" Relationship="anbarzamzamModel.fk_productid_invoiceitem" FromRole="product" ToRole="invoiceitem" />
+          <Property Name="unit" Type="Byte" />
+        </EntityType>
+        <EntityType Name="vw_procuct">
+          <Key>
+            <PropertyRef Name="ProductID" />
+            <PropertyRef Name="ProductName" />
+            <PropertyRef Name="ProductLastFee" />
+            <PropertyRef Name="ProductLastSuply" />
+            <PropertyRef Name="ProductStartDate" />
+          </Key>
+          <Property Name="ProductID" Type="Int32" Nullable="false" />
+          <Property Name="ProductName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ProductDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ProductLastFee" Type="Int64" Nullable="false" />
+          <Property Name="ProductLastSuply" Type="Int32" Nullable="false" />
+          <Property Name="PrductImage" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="ProductStartDate" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userfamily" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fullname" Type="String" MaxLength="101" FixedLength="false" Unicode="true" />
+          <Property Name="productactive" Type="Byte" />
+          <Property Name="lastfeepurch" Type="Int64" />
+          <Property Name="unitfarsi" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="unit" Type="Byte" />
+        </EntityType>
+        <Association Name="FK_product_userID">
+          <End Type="anbarzamzamModel.user" Role="user" Multiplicity="0..1" />
+          <End Type="anbarzamzamModel.product" Role="product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="product">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="productprice">
+          <Key>
+            <PropertyRef Name="productpriceid" />
+          </Key>
+          <Property Name="productpriceid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="productpricepurch" Type="Int64" Nullable="false" />
+          <Property Name="productpricesell" Type="Int64" Nullable="false" />
+          <Property Name="productpricedate" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="productpricedesc" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="productid" Type="Int32" Nullable="false" />
+          <Property Name="userid" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="product" Relationship="anbarzamzamModel.FK_productprice_product" FromRole="productprice" ToRole="product" />
+          <NavigationProperty Name="user" Relationship="anbarzamzamModel.FK_productprice_userid" FromRole="productprice" ToRole="user" />
+        </EntityType>
+        <EntityType Name="vw_productprice">
+          <Key>
+            <PropertyRef Name="productpriceid" />
+            <PropertyRef Name="productpricepurch" />
+            <PropertyRef Name="productpricesell" />
+            <PropertyRef Name="productpricedate" />
+            <PropertyRef Name="productid" />
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="productpriceid" Type="Int32" Nullable="false" />
+          <Property Name="productpricepurch" Type="Int64" Nullable="false" />
+          <Property Name="productpricesell" Type="Int64" Nullable="false" />
+          <Property Name="productpricedate" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="productpricedesc" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="productid" Type="Int32" Nullable="false" />
+          <Property Name="userid" Type="Int32" Nullable="false" />
+          <Property Name="ProductName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userfamily" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fullname" Type="String" MaxLength="101" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_productprice_product">
+          <End Type="anbarzamzamModel.product" Role="product" Multiplicity="1" />
+          <End Type="anbarzamzamModel.productprice" Role="productprice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="productprice">
+              <PropertyRef Name="productid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_productprice_userid">
+          <End Type="anbarzamzamModel.user" Role="user" Multiplicity="1" />
+          <End Type="anbarzamzamModel.productprice" Role="productprice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="productprice">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="inventory">
+          <Key>
+            <PropertyRef Name="inventoryid" />
+          </Key>
+          <Property Name="inventoryid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="inventorycount" Type="Int64" Nullable="false" />
+          <Property Name="inventorydate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="inventorydesc" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="inventoryshift" Type="Byte" Nullable="false" />
+          <Property Name="userid" Type="Int32" Nullable="false" />
+          <Property Name="productid" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="user" Relationship="anbarzamzamModel.FK_Inventory_UserID" FromRole="inventory" ToRole="user" />
+          <NavigationProperty Name="product" Relationship="anbarzamzamModel.FK_Invetory_ProductID" FromRole="inventory" ToRole="product" />
+        </EntityType>
+        <Association Name="FK_Inventory_UserID">
+          <End Type="anbarzamzamModel.user" Role="user" Multiplicity="1" />
+          <End Type="anbarzamzamModel.inventory" Role="inventory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="inventory">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Invetory_ProductID">
+          <End Type="anbarzamzamModel.product" Role="product" Multiplicity="1" />
+          <End Type="anbarzamzamModel.inventory" Role="inventory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="inventory">
+              <PropertyRef Name="productid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vw_inventory">
+          <Key>
+            <PropertyRef Name="inventoryid" />
+            <PropertyRef Name="inventorycount" />
+            <PropertyRef Name="inventorydate" />
+            <PropertyRef Name="inventorydesc" />
+            <PropertyRef Name="inventoryshift" />
+            <PropertyRef Name="userid" />
+            <PropertyRef Name="productid" />
+          </Key>
+          <Property Name="inventoryid" Type="Int32" Nullable="false" />
+          <Property Name="inventorycount" Type="Int64" Nullable="false" />
+          <Property Name="inventorydate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="inventorydesc" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="inventoryshift" Type="Byte" Nullable="false" />
+          <Property Name="userid" Type="Int32" Nullable="false" />
+          <Property Name="productid" Type="Int32" Nullable="false" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userfamily" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ProductName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="shifwork" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="fullname" Type="String" MaxLength="101" FixedLength="false" Unicode="true" />
+          <Property Name="status" Type="String" MaxLength="13" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="UserLog">
+          <Key>
+            <PropertyRef Name="UserLog1" />
+          </Key>
+          <Property Name="UserLog1" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ComputerName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InterDateTime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ExitDateTime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserID" Type="Int32" />
+          <NavigationProperty Name="user" Relationship="anbarzamzamModel.FK_UserLog_UserID" FromRole="UserLog" ToRole="user" />
+        </EntityType>
+        <Association Name="FK_UserLog_UserID">
+          <End Type="anbarzamzamModel.user" Role="user" Multiplicity="0..1" />
+          <End Type="anbarzamzamModel.UserLog" Role="UserLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="UserLog">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vw_UserLog">
+          <Key>
+            <PropertyRef Name="UserLog" />
+          </Key>
+          <Property Name="UserLog" Type="Int32" Nullable="false" />
+          <Property Name="ComputerName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InterDateTime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ExitDateTime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userfamily" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fullname" Type="String" MaxLength="101" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="DateHistory">
+          <Key>
+            <PropertyRef Name="DateHistoryID" />
+          </Key>
+          <Property Name="DateHistoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TableName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="ID" Type="Int32" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+          <Property Name="AtionType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="customer">
+          <Key>
+            <PropertyRef Name="customerid" />
+          </Key>
+          <Property Name="customerid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="customername" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="customertel" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
+          <Property Name="customeraddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="startdate" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="userid" Type="Int32" Nullable="false" />
+          <Property Name="customeractive" Type="Byte" />
+          <NavigationProperty Name="user" Relationship="anbarzamzamModel.FK_customer_userIdD" FromRole="customer" ToRole="user" />
+          <NavigationProperty Name="invoices" Relationship="anbarzamzamModel.FK_invoice_customerid" FromRole="customer" ToRole="invoice" />
+        </EntityType>
+        <Association Name="FK_customer_userIdD">
+          <End Type="anbarzamzamModel.user" Role="user" Multiplicity="1" />
+          <End Type="anbarzamzamModel.customer" Role="customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="customer">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vw_customers">
+          <Key>
+            <PropertyRef Name="customerid" />
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="customerid" Type="Int32" Nullable="false" />
+          <Property Name="customername" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="customertel" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
+          <Property Name="customeraddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="startdate" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="userid" Type="Int32" Nullable="false" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userfamily" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fullname" Type="String" MaxLength="101" FixedLength="false" Unicode="true" />
+          <Property Name="customeractive" Type="Byte" />
+        </EntityType>
+        <EntityType Name="invoice">
+          <Key>
+            <PropertyRef Name="invoiceid" />
+          </Key>
+          <Property Name="invoiceid" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="invoicedate" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="invoiceprice" Type="Int64" />
+          <Property Name="invoicedesc" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="customerid" Type="Int32" />
+          <NavigationProperty Name="customer" Relationship="anbarzamzamModel.FK_invoice_customerid" FromRole="invoice" ToRole="customer" />
+          <Property Name="userid" Type="Int32" />
+          <NavigationProperty Name="user" Relationship="anbarzamzamModel.fk_invoice_userid" FromRole="invoice" ToRole="user" />
+          <Property Name="invoiceprice_purch" Type="Int64" />
+          <NavigationProperty Name="invoiceitems" Relationship="anbarzamzamModel.fk_invoiceid_invoiceitem" FromRole="invoice" ToRole="invoiceitem" />
+          <Property Name="invoicetype" Type="Byte" />
+        </EntityType>
+        <Association Name="FK_invoice_customerid">
+          <End Type="anbarzamzamModel.customer" Role="customer" Multiplicity="0..1" />
+          <End Type="anbarzamzamModel.invoice" Role="invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="customer">
+              <PropertyRef Name="customerid" />
+            </Principal>
+            <Dependent Role="invoice">
+              <PropertyRef Name="customerid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_invoice_userid">
+          <End Type="anbarzamzamModel.user" Role="user" Multiplicity="0..1" />
+          <End Type="anbarzamzamModel.invoice" Role="invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="invoice">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vw_invoiceitem">
+          <Key>
+            <PropertyRef Name="invoiceitemid" />
+            <PropertyRef Name="ProductName" />
+          </Key>
+          <Property Name="invoiceitemid" Type="Int32" Nullable="false" />
+          <Property Name="invoiceitemcount" Type="Int64" />
+          <Property Name="productid" Type="Int32" />
+          <Property Name="invoiceitemfeecell" Type="Int64" />
+          <Property Name="invoiceitempurchfee" Type="Int64" />
+          <Property Name="invoiceid" Type="Int64" />
+          <Property Name="ProductName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="invoiceitem">
+          <Key>
+            <PropertyRef Name="invoiceitemid" />
+          </Key>
+          <Property Name="invoiceitemid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="invoiceitemcount" Type="Int64" />
+          <Property Name="productid" Type="Int32" />
+          <Property Name="invoiceitemfeecell" Type="Int64" />
+          <Property Name="invoiceitempurchfee" Type="Int64" />
+          <Property Name="invoiceid" Type="Int64" />
+          <NavigationProperty Name="invoice" Relationship="anbarzamzamModel.fk_invoiceid_invoiceitem" FromRole="invoiceitem" ToRole="invoice" />
+          <NavigationProperty Name="product" Relationship="anbarzamzamModel.fk_productid_invoiceitem" FromRole="invoiceitem" ToRole="product" />
+          <Property Name="unit" Type="Byte" />
+        </EntityType>
+        <Association Name="fk_invoiceid_invoiceitem">
+          <End Type="anbarzamzamModel.invoice" Role="invoice" Multiplicity="0..1" />
+          <End Type="anbarzamzamModel.invoiceitem" Role="invoiceitem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="invoice">
+              <PropertyRef Name="invoiceid" />
+            </Principal>
+            <Dependent Role="invoiceitem">
+              <PropertyRef Name="invoiceid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_productid_invoiceitem">
+          <End Type="anbarzamzamModel.product" Role="product" Multiplicity="0..1" />
+          <End Type="anbarzamzamModel.invoiceitem" Role="invoiceitem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="invoiceitem">
+              <PropertyRef Name="productid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vw_invoice">
+          <Key>
+            <PropertyRef Name="invoiceid" />
+          </Key>
+          <Property Name="invoiceprice_purch" Type="Int64" />
+          <Property Name="userid" Type="Int32" />
+          <Property Name="customerid" Type="Int32" />
+          <Property Name="invoicedesc" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="invoiceprice" Type="Int64" />
+          <Property Name="invoicedate" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="invoiceid" Type="Int64" Nullable="false" />
+          <Property Name="customername" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="customertel" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="userfamily" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fullname" Type="String" MaxLength="101" FixedLength="false" Unicode="true" />
+          <Property Name="customeraddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="invoicetype" Type="Byte" />
+          <Property Name="invoicetypefarsi" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <ComplexType Name="sp_foroosh_chart_Result">
+          <Property Type="Int64" Name="total_price" Nullable="true" />
+          <Property Type="String" Name="invoicedate" Nullable="true" MaxLength="30" />
+        </ComplexType>
+        <ComplexType Name="sp_customername_foroosh_Result">
+          <Property Type="String" Name="customername" Nullable="true" MaxLength="100" />
+          <Property Type="Int64" Name="total_price" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_producename_chart_Result">
+          <Property Type="String" Name="ProductName" Nullable="false" MaxLength="100" />
+          <Property Type="Int64" Name="total_price" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_best_selling_product_Result">
+          <Property Type="String" Name="ProductName" Nullable="false" MaxLength="100" />
+          <Property Type="Int64" Name="Column1" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_porfroosh_kala_Result">
+          <Property Type="String" Name="ProductName" Nullable="false" MaxLength="100" />
+          <Property Type="Int64" Name="totalprice" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="system_part">
+          <Key>
+            <PropertyRef Name="systempart_id" />
+          </Key>
+          <Property Name="systempart_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="systempart_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="systempart_detail" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="systempart_level" Type="Int32" />
+          <NavigationProperty Name="user_access" Relationship="anbarzamzamModel.fk_syspart" FromRole="system_part" ToRole="user_access" />
+        </EntityType>
+        <EntityType Name="vw_sysytem">
+          <Key>
+            <PropertyRef Name="systempart_id" />
+          </Key>
+          <Property Name="systempart_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="systempart_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="systempart_detail" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="systempart_level" Type="Int32" />
+          <Property Name="countchild" Type="Int32" />
+        </EntityType>
+        <EntityType Name="user_access">
+          <Key>
+            <PropertyRef Name="useraccessid" />
+          </Key>
+          <Property Name="useraccessid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="userid" Type="Int32" />
+          <Property Name="systempartid" Type="Int32" />
+          <NavigationProperty Name="system_part" Relationship="anbarzamzamModel.fk_syspart" FromRole="user_access" ToRole="system_part" />
+          <NavigationProperty Name="user" Relationship="anbarzamzamModel.fk_user_accessid" FromRole="user_access" ToRole="user" />
+        </EntityType>
+        <Association Name="fk_syspart">
+          <End Type="anbarzamzamModel.system_part" Role="system_part" Multiplicity="0..1" />
+          <End Type="anbarzamzamModel.user_access" Role="user_access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="system_part">
+              <PropertyRef Name="systempart_id" />
+            </Principal>
+            <Dependent Role="user_access">
+              <PropertyRef Name="systempartid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_user_accessid">
+          <End Type="anbarzamzamModel.user" Role="user" Multiplicity="0..1" />
+          <End Type="anbarzamzamModel.user_access" Role="user_access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="user_access">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="anbarzamzamModelStoreContainer" CdmEntityContainer="anbarzamzamEntities">
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="anbarzamzamModel.user">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="userstartdate" ColumnName="userstartdate" />
+                <ScalarProperty Name="useractive" ColumnName="useractive" />
+                <ScalarProperty Name="usergender" ColumnName="usergender" />
+                <ScalarProperty Name="userage" ColumnName="userage" />
+                <ScalarProperty Name="userpassword" ColumnName="userpassword" />
+                <ScalarProperty Name="userusername" ColumnName="userusername" />
+                <ScalarProperty Name="usertell" ColumnName="usertell" />
+                <ScalarProperty Name="userfamily" ColumnName="userfamily" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_users">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_users">
+              <MappingFragment StoreEntitySet="vw_users">
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="usergenderactive" ColumnName="usergenderactive" />
+                <ScalarProperty Name="usergenderfarsi" ColumnName="usergenderfarsi" />
+                <ScalarProperty Name="userstartdate" ColumnName="userstartdate" />
+                <ScalarProperty Name="useractive" ColumnName="useractive" />
+                <ScalarProperty Name="usergender" ColumnName="usergender" />
+                <ScalarProperty Name="userage" ColumnName="userage" />
+                <ScalarProperty Name="userpassword" ColumnName="userpassword" />
+                <ScalarProperty Name="userusername" ColumnName="userusername" />
+                <ScalarProperty Name="usertell" ColumnName="usertell" />
+                <ScalarProperty Name="userfamily" ColumnName="userfamily" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="products">
+            <EntityTypeMapping TypeName="anbarzamzamModel.product">
+              <MappingFragment StoreEntitySet="product">
+                <ScalarProperty Name="unit" ColumnName="unit" />
+                <ScalarProperty Name="lastfeepurch" ColumnName="lastfeepurch" />
+                <ScalarProperty Name="productactive" ColumnName="productactive" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="ProductStartDate" ColumnName="ProductStartDate" />
+                <ScalarProperty Name="PrductImage" ColumnName="PrductImage" />
+                <ScalarProperty Name="ProductLastSuply" ColumnName="ProductLastSuply" />
+                <ScalarProperty Name="ProductLastFee" ColumnName="ProductLastFee" />
+                <ScalarProperty Name="ProductDescription" ColumnName="ProductDescription" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_procuct">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_procuct">
+              <MappingFragment StoreEntitySet="vw_procuct">
+                <ScalarProperty Name="unit" ColumnName="unit" />
+                <ScalarProperty Name="unitfarsi" ColumnName="unitfarsi" />
+                <ScalarProperty Name="lastfeepurch" ColumnName="lastfeepurch" />
+                <ScalarProperty Name="productactive" ColumnName="productactive" />
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="userfamily" ColumnName="userfamily" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="ProductStartDate" ColumnName="ProductStartDate" />
+                <ScalarProperty Name="PrductImage" ColumnName="PrductImage" />
+                <ScalarProperty Name="ProductLastSuply" ColumnName="ProductLastSuply" />
+                <ScalarProperty Name="ProductLastFee" ColumnName="ProductLastFee" />
+                <ScalarProperty Name="ProductDescription" ColumnName="ProductDescription" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="productprices">
+            <EntityTypeMapping TypeName="anbarzamzamModel.productprice">
+              <MappingFragment StoreEntitySet="productprice">
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="productid" ColumnName="productid" />
+                <ScalarProperty Name="productpricedesc" ColumnName="productpricedesc" />
+                <ScalarProperty Name="productpricedate" ColumnName="productpricedate" />
+                <ScalarProperty Name="productpricesell" ColumnName="productpricesell" />
+                <ScalarProperty Name="productpricepurch" ColumnName="productpricepurch" />
+                <ScalarProperty Name="productpriceid" ColumnName="productpriceid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_productprice">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_productprice">
+              <MappingFragment StoreEntitySet="vw_productprice">
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="userfamily" ColumnName="userfamily" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="productid" ColumnName="productid" />
+                <ScalarProperty Name="productpricedesc" ColumnName="productpricedesc" />
+                <ScalarProperty Name="productpricedate" ColumnName="productpricedate" />
+                <ScalarProperty Name="productpricesell" ColumnName="productpricesell" />
+                <ScalarProperty Name="productpricepurch" ColumnName="productpricepurch" />
+                <ScalarProperty Name="productpriceid" ColumnName="productpriceid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="inventories">
+            <EntityTypeMapping TypeName="anbarzamzamModel.inventory">
+              <MappingFragment StoreEntitySet="inventory">
+                <ScalarProperty Name="productid" ColumnName="productid" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="inventoryshift" ColumnName="inventoryshift" />
+                <ScalarProperty Name="inventorydesc" ColumnName="inventorydesc" />
+                <ScalarProperty Name="inventorydate" ColumnName="inventorydate" />
+                <ScalarProperty Name="inventorycount" ColumnName="inventorycount" />
+                <ScalarProperty Name="inventoryid" ColumnName="inventoryid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_inventory">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_inventory">
+              <MappingFragment StoreEntitySet="vw_inventory">
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="shifwork" ColumnName="shifwork" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="userfamily" ColumnName="userfamily" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="productid" ColumnName="productid" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="inventoryshift" ColumnName="inventoryshift" />
+                <ScalarProperty Name="inventorydesc" ColumnName="inventorydesc" />
+                <ScalarProperty Name="inventorydate" ColumnName="inventorydate" />
+                <ScalarProperty Name="inventorycount" ColumnName="inventorycount" />
+                <ScalarProperty Name="inventoryid" ColumnName="inventoryid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_ins_product" FunctionName="anbarzamzamModel.Store.sp_ins_product" />
+          <FunctionImportMapping FunctionImportName="sp_updatefee_product" FunctionName="anbarzamzamModel.Store.sp_updatefee_product" />
+          <FunctionImportMapping FunctionImportName="sp_updateinv_product" FunctionName="anbarzamzamModel.Store.sp_updateinv_product" />
+          <EntitySetMapping Name="UserLogs">
+            <EntityTypeMapping TypeName="anbarzamzamModel.UserLog">
+              <MappingFragment StoreEntitySet="UserLog">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="ExitDateTime" ColumnName="ExitDateTime" />
+                <ScalarProperty Name="InterDateTime" ColumnName="InterDateTime" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+                <ScalarProperty Name="ComputerName" ColumnName="ComputerName" />
+                <ScalarProperty Name="UserLog1" ColumnName="UserLog" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_update_exittime" FunctionName="anbarzamzamModel.Store.sp_update_exittime" />
+          <EntitySetMapping Name="vw_UserLog">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_UserLog">
+              <MappingFragment StoreEntitySet="vw_UserLog">
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="userfamily" ColumnName="userfamily" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="ExitDateTime" ColumnName="ExitDateTime" />
+                <ScalarProperty Name="InterDateTime" ColumnName="InterDateTime" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+                <ScalarProperty Name="ComputerName" ColumnName="ComputerName" />
+                <ScalarProperty Name="UserLog" ColumnName="UserLog" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_update_product" FunctionName="anbarzamzamModel.Store.sp_update_product" />
+          <EntitySetMapping Name="DateHistories">
+            <EntityTypeMapping TypeName="anbarzamzamModel.DateHistory">
+              <MappingFragment StoreEntitySet="DateHistory">
+                <ScalarProperty Name="AtionType" ColumnName="AtionType" />
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TableName" ColumnName="TableName" />
+                <ScalarProperty Name="DateHistoryID" ColumnName="DateHistoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="customers">
+            <EntityTypeMapping TypeName="anbarzamzamModel.customer">
+              <MappingFragment StoreEntitySet="customers">
+                <ScalarProperty Name="customeractive" ColumnName="customeractive" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="startdate" ColumnName="startdate" />
+                <ScalarProperty Name="customeraddress" ColumnName="customeraddress" />
+                <ScalarProperty Name="customertel" ColumnName="customertel" />
+                <ScalarProperty Name="customername" ColumnName="customername" />
+                <ScalarProperty Name="customerid" ColumnName="customerid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_customers">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_customers">
+              <MappingFragment StoreEntitySet="vw_customers">
+                <ScalarProperty Name="customeractive" ColumnName="customeractive" />
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="userfamily" ColumnName="userfamily" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="startdate" ColumnName="startdate" />
+                <ScalarProperty Name="customeraddress" ColumnName="customeraddress" />
+                <ScalarProperty Name="customertel" ColumnName="customertel" />
+                <ScalarProperty Name="customername" ColumnName="customername" />
+                <ScalarProperty Name="customerid" ColumnName="customerid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_Product_Update2" FunctionName="anbarzamzamModel.Store.sp_Product_Update2" />
+          <EntitySetMapping Name="invoices">
+            <EntityTypeMapping TypeName="anbarzamzamModel.invoice">
+              <MappingFragment StoreEntitySet="invoice">
+                <ScalarProperty Name="invoicetype" ColumnName="invoicetype" />
+                <ScalarProperty Name="invoiceprice_purch" ColumnName="invoiceprice_purch" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="customerid" ColumnName="customerid" />
+                <ScalarProperty Name="invoicedesc" ColumnName="invoicedesc" />
+                <ScalarProperty Name="invoiceprice" ColumnName="invoiceprice" />
+                <ScalarProperty Name="invoicedate" ColumnName="invoicedate" />
+                <ScalarProperty Name="invoiceid" ColumnName="invoiceid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_invoiceitem">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_invoiceitem">
+              <MappingFragment StoreEntitySet="vw_invoiceitem">
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="invoiceid" ColumnName="invoiceid" />
+                <ScalarProperty Name="invoiceitempurchfee" ColumnName="invoiceitempurchfee" />
+                <ScalarProperty Name="invoiceitemfeecell" ColumnName="invoiceitemfeecell" />
+                <ScalarProperty Name="productid" ColumnName="productid" />
+                <ScalarProperty Name="invoiceitemcount" ColumnName="invoiceitemcount" />
+                <ScalarProperty Name="invoiceitemid" ColumnName="invoiceitemid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_update_product_laststock" FunctionName="anbarzamzamModel.Store.sp_update_product_laststock" />
+          <EntitySetMapping Name="invoiceitems">
+            <EntityTypeMapping TypeName="anbarzamzamModel.invoiceitem">
+              <MappingFragment StoreEntitySet="invoiceitem">
+                <ScalarProperty Name="unit" ColumnName="unit" />
+                <ScalarProperty Name="invoiceid" ColumnName="invoiceid" />
+                <ScalarProperty Name="invoiceitempurchfee" ColumnName="invoiceitempurchfee" />
+                <ScalarProperty Name="invoiceitemfeecell" ColumnName="invoiceitemfeecell" />
+                <ScalarProperty Name="productid" ColumnName="productid" />
+                <ScalarProperty Name="invoiceitemcount" ColumnName="invoiceitemcount" />
+                <ScalarProperty Name="invoiceitemid" ColumnName="invoiceitemid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_invoice">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_invoice">
+              <MappingFragment StoreEntitySet="vw_invoice">
+                <ScalarProperty Name="invoicetypefarsi" ColumnName="invoicetypefarsi" />
+                <ScalarProperty Name="invoicetype" ColumnName="invoicetype" />
+                <ScalarProperty Name="customeraddress" ColumnName="customeraddress" />
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="userfamily" ColumnName="userfamily" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="customertel" ColumnName="customertel" />
+                <ScalarProperty Name="customername" ColumnName="customername" />
+                <ScalarProperty Name="invoiceid" ColumnName="invoiceid" />
+                <ScalarProperty Name="invoicedate" ColumnName="invoicedate" />
+                <ScalarProperty Name="invoiceprice" ColumnName="invoiceprice" />
+                <ScalarProperty Name="invoicedesc" ColumnName="invoicedesc" />
+                <ScalarProperty Name="customerid" ColumnName="customerid" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="invoiceprice_purch" ColumnName="invoiceprice_purch" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_foroosh_chart" FunctionName="anbarzamzamModel.Store.sp_foroosh_chart">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="anbarzamzamModel.sp_foroosh_chart_Result">
+                <ScalarProperty Name="total_price" ColumnName="total_price" />
+                <ScalarProperty Name="invoicedate" ColumnName="invoicedate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_customername_foroosh" FunctionName="anbarzamzamModel.Store.sp_customername_foroosh">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="anbarzamzamModel.sp_customername_foroosh_Result">
+                <ScalarProperty Name="customername" ColumnName="customername" />
+                <ScalarProperty Name="total_price" ColumnName="total_price" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_producename_chart" FunctionName="anbarzamzamModel.Store.sp_producename_chart">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="anbarzamzamModel.sp_producename_chart_Result">
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="total_price" ColumnName="total_price" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_porfroosh_kala" FunctionName="anbarzamzamModel.Store.sp_porfroosh_kala">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="anbarzamzamModel.sp_porfroosh_kala_Result">
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="totalprice" ColumnName="totalprice" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="system_part">
+            <EntityTypeMapping TypeName="anbarzamzamModel.system_part">
+              <MappingFragment StoreEntitySet="system_part">
+                <ScalarProperty Name="systempart_level" ColumnName="systempart_level" />
+                <ScalarProperty Name="systempart_detail" ColumnName="systempart_detail" />
+                <ScalarProperty Name="systempart_name" ColumnName="systempart_name" />
+                <ScalarProperty Name="systempart_id" ColumnName="systempart_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_sysytem">
+            <EntityTypeMapping TypeName="anbarzamzamModel.vw_sysytem">
+              <MappingFragment StoreEntitySet="vw_sysytem">
+                <ScalarProperty Name="countchild" ColumnName="countchild" />
+                <ScalarProperty Name="systempart_level" ColumnName="systempart_level" />
+                <ScalarProperty Name="systempart_detail" ColumnName="systempart_detail" />
+                <ScalarProperty Name="systempart_name" ColumnName="systempart_name" />
+                <ScalarProperty Name="systempart_id" ColumnName="systempart_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="user_access">
+            <EntityTypeMapping TypeName="anbarzamzamModel.user_access">
+              <MappingFragment StoreEntitySet="user_access">
+                <ScalarProperty Name="systempartid" ColumnName="systempartid" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="useraccessid" ColumnName="useraccessid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_Del_UserAccess" FunctionName="anbarzamzamModel.Store.sp_Del_UserAccess" />
+          </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

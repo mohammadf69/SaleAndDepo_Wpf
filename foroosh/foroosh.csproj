@@ -1,0 +1,655 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.0\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BBFBB6AE-9DCA-46DA-B243-76A99C1BF707}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>foroosh</RootNamespace>
+    <AssemblyName>foroosh</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Computer.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.ClientDoc, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.ClientDoc.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.CommLayer, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.CommLayer.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.CommonControls, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.CommonControls.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.CommonObjectModel, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.CommonObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.Controllers, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.Controllers.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.CubeDefModel, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.CubeDefModel.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.DataDefModel, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.DataDefModel.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.DataSetConversion, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.DataSetConversion.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.ObjectFactory, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.ObjectFactory.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.Prompting, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.Prompting.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.ReportDefModel, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.ReportDefModel.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.XmlSerialize, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\CrystalDecisions.ReportAppServer.XmlSerialize.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\CrystalDecisions.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Windows.Shell, Version=3.5.41019.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="PersianDate, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Desktop\taghvim\PersianDate.dll</HintPath>
+    </Reference>
+    <Reference Include="PersianDateControls, Version=1.2.4495.22344, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Desktop\taghvim\PersianDateControls.dll</HintPath>
+    </Reference>
+    <Reference Include="ReachFramework" />
+    <Reference Include="RibbonControlsLibrary, Version=3.5.41019.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="sapbusinessobjects.wpf.viewer, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="SAPBusinessObjects.WPF.ViewerShared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Drawing.Design" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Printing" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="system.windows.controls.datavisualization.toolkit">
+      <HintPath>..\..\..\..\Desktop\taghvim\system.windows.controls.datavisualization.toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="wpftoolkit">
+      <HintPath>..\..\..\..\Desktop\taghvim\wpftoolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="clock.xaml.cs">
+      <DependentUpon>clock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalSuppressions.cs" />
+    <Compile Include="Madule\publicvariable.cs" />
+    <Compile Include="Web References\smswebservice\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_sendsms.xaml.cs">
+      <DependentUpon>win_sendsms.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_user_access.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="windows\win_user_access.Designer.cs">
+      <DependentUpon>win_user_access.cs</DependentUpon>
+    </Compile>
+    <Compile Include="wsystem_part.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="wsystem_part.Designer.cs">
+      <DependentUpon>wsystem_part.cs</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win _invoice.xaml.cs">
+      <DependentUpon>win _invoice.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\WinSetNewPassword.xaml.cs">
+      <DependentUpon>WinSetNewPassword.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\Win_AddNewTranceAction.xaml.cs">
+      <DependentUpon>Win_AddNewTranceAction.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\Win_AddNewPrice.xaml.cs">
+      <DependentUpon>Win_AddNewPrice.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\Win_Add_Edit_Product.xaml.cs">
+      <DependentUpon>Win_Add_Edit_Product.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_add_Edite_customer.xaml.cs">
+      <DependentUpon>win_add_Edite_customer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_add_systempart.xaml.cs">
+      <DependentUpon>win_add_systempart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_add_users.xaml.cs">
+      <DependentUpon>win_add_users.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\Win_froosh_chart.xaml.cs">
+      <DependentUpon>Win_froosh_chart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_reportlist.xaml.cs">
+      <DependentUpon>win_reportlist.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_showinvoice.xaml.cs">
+      <DependentUpon>win_showinvoice.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_inventory.xaml.cs">
+      <DependentUpon>win_inventory.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_productprice.xaml.cs">
+      <DependentUpon>win_productprice.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_product.xaml.cs">
+      <DependentUpon>win_product.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_main.xaml.cs">
+      <DependentUpon>win_main.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_customer.xaml.cs">
+      <DependentUpon>win_customer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_showReport.xaml.cs">
+      <DependentUpon>win_showReport.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\Win_ShowUserLog.xaml.cs">
+      <DependentUpon>Win_ShowUserLog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="windows\win_users.xaml.cs">
+      <DependentUpon>win_users.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="win_login.xaml.cs">
+      <DependentUpon>win_login.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="windows\win_user_access.resx">
+      <DependentUpon>win_user_access.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="wsystem_part.resx">
+      <DependentUpon>wsystem_part.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\smswebservice\ReceivedMessage.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smswebservice\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\smswebservice\SendReceive.wsdl" />
+    <None Include="Web References\smswebservice\SentMessage.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smswebservice\SentSmsDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smswebservice\SMSLineNumber.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="clock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="theme\BubbleCreme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="theme\ShinyDarkPurple.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\win _invoice.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\WinSetNewPassword.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\Win_AddNewTranceAction.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\Win_AddNewPrice.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\Win_Add_Edit_Product.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\win_add_Edite_customer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="windows\win_add_systempart.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\win_add_users.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="windows\Win_froosh_chart.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\win_reportlist.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\win_sendsms.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\win_showinvoice.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\win_inventory.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\win_productprice.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\win_product.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\win_main.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\win_customer.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="windows\win_showReport.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\Win_ShowUserLog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="windows\win_users.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="win_login.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj">
+      <Project>{e8499663-2353-4bb6-951c-9cf8d40dfcfd}</Project>
+      <Name>DataAccessLayer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="obj\Debug\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\12.png" />
+    <Resource Include="img\13.png" />
+    <Resource Include="img\1cover.jpg" />
+    <Resource Include="img\2.png" />
+    <Resource Include="img\21.png" />
+    <Resource Include="img\2cover.jpg" />
+    <Resource Include="img\3cover.jpg" />
+    <Resource Include="img\4.png" />
+    <Resource Include="img\44.png" />
+    <Resource Include="img\57.jpg" />
+    <Resource Include="img\9.png" />
+    <Resource Include="img\add-icon.png" />
+    <Resource Include="img\add.png" />
+    <Resource Include="img\advanced.tiff" />
+    <Resource Include="img\ajza.png" />
+    <Resource Include="img\b3.png" />
+    <Resource Include="img\b4.png" />
+    <Resource Include="img\back22.jpg" />
+    <Resource Include="img\back23.jpg" />
+    <Resource Include="img\backcust.jpg" />
+    <Resource Include="img\background.jpg" />
+    <Resource Include="img\backGround.png" />
+    <Resource Include="img\background1.jpg" />
+    <Resource Include="img\background_main.png" />
+    <Resource Include="img\Box.png" />
+    <Resource Include="img\box_icon.png" />
+    <Resource Include="img\button_1.png" />
+    <Resource Include="img\clock.ico" />
+    <Resource Include="img\colorline.jpg" />
+    <Resource Include="img\customer.png" />
+    <Resource Include="img\dastresi.png" />
+    <Resource Include="img\del.png" />
+    <Resource Include="img\edit.png" />
+    <Resource Include="img\exit.png" />
+    <Resource Include="img\gol.jpg" />
+    <Resource Include="img\gol1.jpg" />
+    <Resource Include="img\gol2.png" />
+    <Resource Include="img\img1.jpg" />
+    <Resource Include="img\img2.jpg" />
+    <Resource Include="img\img3.jpg" />
+    <Resource Include="img\img4.jpg" />
+    <Resource Include="img\img5.jpg" />
+    <Resource Include="img\img6.jpg" />
+    <Resource Include="img\img7.jpg" />
+    <Resource Include="img\info.png" />
+    <Resource Include="img\inventory.png" />
+    <Resource Include="img\invoice.ico" />
+    <Resource Include="img\Login-icon.png" />
+    <Resource Include="img\Login.jpg" />
+    <Resource Include="img\manygol.jpg" />
+    <Resource Include="img\money.png" />
+    <Resource Include="img\mottakere.png" />
+    <Resource Include="img\nemudar.jpg" />
+    <Resource Include="img\nemudar.png" />
+    <Resource Include="img\no.png" />
+    <Resource Include="img\paein.png" />
+    <Resource Include="img\price.png" />
+    <Resource Include="img\price1.png" />
+    <Resource Include="img\product.png" />
+    <Resource Include="img\product1.jpg" />
+    <Resource Include="img\product2.gif" />
+    <Resource Include="img\productdefault.png" />
+    <Resource Include="img\report.png" />
+    <Resource Include="img\report_rpt.png" />
+    <Resource Include="img\search.ico" />
+    <Resource Include="img\send.png" />
+    <Resource Include="img\server.png" />
+    <Resource Include="img\Star.png" />
+    <Resource Include="img\stock-market.png" />
+    <Resource Include="img\stock.png" />
+    <Resource Include="img\title1.jpg" />
+    <Resource Include="img\title2.jpg" />
+    <Resource Include="img\users.jpg" />
+    <Resource Include="img\user_group.png" />
+    <Resource Include="img\win_2.png" />
+    <Resource Include="img\zamzam.jpg" />
+    <Resource Include="z1\1.jpg" />
+    <Resource Include="z1\10.png" />
+    <Resource Include="z1\11.png" />
+    <Resource Include="z1\12.png" />
+    <Resource Include="z1\13.png" />
+    <Resource Include="z1\14.png" />
+    <Resource Include="z1\15.png" />
+    <Resource Include="z1\17.png" />
+    <Resource Include="z1\18.png" />
+    <Resource Include="z1\19.png" />
+    <Resource Include="z1\2.jpg" />
+    <Resource Include="z1\20.png" />
+    <Resource Include="z1\21.png" />
+    <Resource Include="z1\22.png" />
+    <Resource Include="z1\23.png" />
+    <Resource Include="z1\24.png" />
+    <Resource Include="z1\25.png" />
+    <Resource Include="z1\26.png" />
+    <Resource Include="z1\27.png" />
+    <Resource Include="z1\28.png" />
+    <Resource Include="z1\29.png" />
+    <Resource Include="z1\3.jpg" />
+    <Resource Include="z1\30.png" />
+    <Resource Include="z1\31.png" />
+    <Resource Include="z1\32.png" />
+    <Resource Include="z1\33.png" />
+    <Resource Include="z1\34.png" />
+    <Resource Include="z1\35.png" />
+    <Resource Include="z1\36.png" />
+    <Resource Include="z1\37.png" />
+    <Resource Include="z1\38.png" />
+    <Resource Include="z1\4.jpg" />
+    <Resource Include="z1\5.jpg" />
+    <Resource Include="z1\6.jpg" />
+    <Resource Include="z1\7.jpg" />
+    <Resource Include="z1\8.png" />
+    <Resource Include="z1\9.png" />
+    <Resource Include="z1\زمزم %281%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Offline Web Pages.png" />
+    <Resource Include="img\z1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\change_pass.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Document.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\invoiceshow.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\invoiceshow1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Folder Documents.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\text_edit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\report_check.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\My Documents2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Spreadsheet.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\customer1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Folder - User.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\seal.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\store.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\images.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\login-512.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\33.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\sms.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="https://ip.sms.ir/ws/SendReceive.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\smswebservice\</RelPath>
+      <UpdateFromURL>https://ip.sms.ir/ws/SendReceive.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>foroosh_smswebservice_SendReceive</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\smswebservice\SendReceive.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Computer.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.0\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" />
+</Project>

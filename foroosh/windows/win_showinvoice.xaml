@@ -1,0 +1,412 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:foroosh"
+        xmlns:PersianDateControls="clr-namespace:Arash.PersianDateControls;assembly=PersianDateControls" x:Class="foroosh.win_showinvoice"
+        mc:Ignorable="d"
+        Title="" Height="700" Width="1100" WindowStartupLocation="CenterScreen" WindowStyle="None" Background="Transparent" AllowsTransparency="True" Loaded="Window_Loaded">
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+            <BeginStoryboard>
+                <Storyboard Duration="00:00:00:01" Storyboard.TargetProperty="Opacity">
+                    <DoubleAnimation From="0" To="3"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+
+    </Window.Triggers>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="62*"/>
+            <RowDefinition Height="65*"/>
+            <RowDefinition Height="13*"/>
+        </Grid.RowDefinitions>
+        <Rectangle Fill="#FF94D3F0" HorizontalAlignment="Left" Height="700" Stroke="Black" VerticalAlignment="Top" Width="1100" RadiusX="10" RadiusY="10" Grid.RowSpan="3"/>
+        <Rectangle HorizontalAlignment="Left" Height="100" Stroke="Black" VerticalAlignment="Top" Width="1090" RadiusX="10" RadiusY="10" MouseDown="Rectangle_MouseDown">
+            <Rectangle.Effect>
+                <DropShadowEffect/>
+            </Rectangle.Effect>
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="White" Offset="1"/>
+                    <GradientStop Color="#FFEAD500"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Label x:Name="label" Content="فرم نمایش فاکتورها" HorizontalAlignment="Left" Margin="829,26,0,0" VerticalAlignment="Top" Width="162" FontFamily="B Yekan" FontSize="20" Foreground="#FF61AE21" Height="43">
+            <Label.Effect>
+                <DropShadowEffect Color="#FFF0E5E5"/>
+            </Label.Effect>
+        </Label>
+        <Image x:Name="image_close" HorizontalAlignment="Left" Height="41" Margin="0,10,0,0" VerticalAlignment="Top" Width="42" Source="/img/del.png" Cursor="Hand" MouseDown="Image_close_MouseDown">
+            <Image.Effect>
+                <DropShadowEffect/>
+            </Image.Effect>
+        </Image>
+        <Image x:Name="image" HorizontalAlignment="Left" Height="90" Margin="1005,1,0,0" VerticalAlignment="Top" Width="82" Source="/img/text_edit.png" Stretch="Fill">
+            <Image.Effect>
+                <DropShadowEffect/>
+            </Image.Effect>
+        </Image>
+        <DataGrid x:Name="dataGrid_showinvoice" HorizontalAlignment="Left" Height="338" Margin="19,135,0,0" VerticalAlignment="Top" Width="1057" FlowDirection="RightToLeft" AutoGenerateColumns="False" VerticalGridLinesBrush="White" HorizontalGridLinesBrush="#FF766F6F" Grid.RowSpan="2">
+            <DataGrid.Effect>
+                <DropShadowEffect/>
+            </DataGrid.Effect>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="شماره فاکتور" Binding="{Binding invoiceid}" Width="80">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="#FF4B0C89"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="نام مشتری" Binding="{Binding customername}" Width="150">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="Black"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="تلفن" Binding="{Binding customertel}" Width="100">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="Black"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="ادرس" Binding="{Binding customeraddress}" Width="150">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="Blue"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="تاریخ فاکتور" Binding="{Binding invoicedate}" Width="80">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="Chocolate"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="نوع فاکتور" Binding="{Binding invoicetypefarsi}" Width="70">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="Brown"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Style.Triggers>
+                                <Trigger Property="Text" Value="مرجوعي">
+                                    <Setter Property="Background" Value="Pink"/>
+
+                                </Trigger>
+
+                            </Style.Triggers>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="مبلغ فاکتور-فروش" Binding="{Binding invoiceprice}" Width="105">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="DimGray" />
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="مبلغ فاکتور- خرید" Binding="{Binding invoiceprice_purch}" Width="100">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="ForestGreen"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="توضیحات فاکتور" Binding="{Binding invoicedesc}" Width="120">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="Black"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="کاربر ثبت کننده" Binding="{Binding fullname}" Width="100">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="#FF5D0080"/>
+                            <Setter Property="FontFamily" Value="b yekan"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+
+
+
+
+            </DataGrid.Columns>
+
+
+        </DataGrid>
+        <Rectangle HorizontalAlignment="Left" Height="115" Margin="44,184,0,0" RadiusY="10" RadiusX="10" Stroke="#FF340B0B" VerticalAlignment="Top" Width="1023" Grid.Row="1">
+            <Rectangle.Effect>
+                <DropShadowEffect/>
+            </Rectangle.Effect>
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="White" Offset="1"/>
+                    <GradientStop Color="#FFE4D15D" Offset="0.195"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle Fill="#FFF1F1A0" HorizontalAlignment="Left" Height="60" Margin="44,316,0,0" RadiusY="10" RadiusX="10" Stroke="Black" VerticalAlignment="Top" Width="1023" Grid.Row="1" Grid.RowSpan="2">
+            <Rectangle.Effect>
+                <DropShadowEffect/>
+            </Rectangle.Effect>
+        </Rectangle>
+        <Button x:Name="btn_invioce_return" Content="برگشت فاکتور" HorizontalAlignment="Left" Margin="385,10,0,0" VerticalAlignment="Top" Width="154" Background="#FF22E033" Grid.Row="2" Height="32" Cursor="Hand" TabIndex="2" Click="Btn_invioce_return_Click" Foreground="#FF133AC1" >
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+        <Button x:Name="btn_editinvioce" Content="ویرایش فاکتور" HorizontalAlignment="Left" Margin="612,10,0,0" VerticalAlignment="Top" Width="159" Background="#FF22E033" Grid.Row="2" Height="32" Cursor="Hand" TabIndex="1" Click="Btn_editinvioce_Click" Foreground="#FF133AC1" >
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+        <Button x:Name="btn_newinvoice" Content="فاکتور جدید" HorizontalAlignment="Left" Margin="829,10,0,0" VerticalAlignment="Top" Width="137" Background="#FF22E033" Grid.Row="2" Height="32" TabIndex="0" Click="Btn_newinvoice_Click" Foreground="#FF133AC1">
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+        <Image x:Name="image_search" HorizontalAlignment="Left" Height="96" Margin="44,192,0,0" VerticalAlignment="Top" Width="118" Source="/img/search.ico" Cursor="Hand" Grid.Row="1" MouseDown="Image_search_MouseDown"  >
+            <Image.Effect>
+                <DropShadowEffect/>
+            </Image.Effect>
+        </Image>
+        <TextBox x:Name="txt_name" HorizontalAlignment="Left" Height="27" Margin="183,192,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="290" Grid.Row="1" VerticalContentAlignment="Center" FlowDirection="RightToLeft">
+            <TextBox.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF627BEE" Offset="0"/>
+                    <GradientStop Color="#FFB0B5CF" Offset="1"/>
+                </LinearGradientBrush>
+            </TextBox.Background>
+            <TextBox.Effect>
+                <DropShadowEffect/>
+            </TextBox.Effect>
+        </TextBox>
+        <Label x:Name="label1" Content="نام مشتری:" HorizontalAlignment="Left" Margin="473,188,0,0" VerticalAlignment="Top" FlowDirection="RightToLeft" FontSize="14" FontFamily="B Yekan" Grid.Row="1" Height="31" Width="85" VerticalContentAlignment="Center">
+
+            <Label.Effect>
+                <DropShadowEffect/>
+            </Label.Effect>
+        </Label>
+        <Label x:Name="label2" Content="جستجو" HorizontalAlignment="Left" Margin="1016,183,0,0" VerticalAlignment="Top" FontSize="16" FontFamily="B Yekan" Foreground="#FF57A84B" Grid.Row="1" Height="34" Width="51" RenderTransformOrigin="0.431,0.176">
+            <Label.Effect>
+                <DropShadowEffect/>
+            </Label.Effect>
+        </Label>
+
+        <Label x:Name="label3" Content="از تاریخ:" HorizontalAlignment="Left" Margin="957,199,0,0" VerticalAlignment="Top" FlowDirection="RightToLeft" FontFamily="B Yekan" Grid.Row="1" Height="28" Width="47"/>
+        <Label x:Name="label3_Copy" Content="تا تاریخ:" HorizontalAlignment="Left" Margin="959,224,0,0" VerticalAlignment="Top" FlowDirection="RightToLeft" FontFamily="B Yekan" Grid.Row="1" Height="28" Width="45"/>
+        <Label x:Name="label4" Content=":شماره تماس" HorizontalAlignment="Left" Margin="479,250,0,0" Grid.Row="1" VerticalAlignment="Top" FontFamily="B Yekan" FontSize="14" Width="79" Height="31">
+            <Label.Effect>
+                <DropShadowEffect/>
+            </Label.Effect>
+        </Label>
+        <TextBox x:Name="txt_tell" HorizontalAlignment="Left" Height="27" Margin="183,257,0,0" Grid.Row="1" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="290" VerticalContentAlignment="Center" FlowDirection="RightToLeft">
+            <TextBox.Effect>
+                <DropShadowEffect/>
+            </TextBox.Effect>
+            <TextBox.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF627BEE" Offset="0"/>
+                    <GradientStop Color="#FFB0B5CF" Offset="1"/>
+                </LinearGradientBrush>
+            </TextBox.Background>
+        </TextBox>
+        <PersianDateControls:PersianDatePicker x:Name="c_ta"  HorizontalAlignment="Left" Height="29" Margin="849,225,0,0" Grid.Row="1" VerticalAlignment="Top" Width="103"/>
+        <Label x:Name="label3_Copy1" Content="نوع فاکتور:" HorizontalAlignment="Left" Margin="745,222,0,0" VerticalAlignment="Top" FlowDirection="RightToLeft" FontFamily="B Yekan" Grid.Row="1" Height="36" Width="83" FontSize="16" RenderTransformOrigin="0.614,0.5"/>
+        <RadioButton x:Name="rdb_allforosh" Content="فروش" HorizontalAlignment="Left" Margin="685,228,0,0" Grid.Row="1" VerticalAlignment="Top" Foreground="#FF991313" FontSize="14" FontFamily="B Yekan">
+            <RadioButton.Effect>
+                <DropShadowEffect/>
+            </RadioButton.Effect>
+            <RadioButton.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF3787F9" Offset="0"/>
+                    <GradientStop Color="#FF67A5FF" Offset="1"/>
+                </LinearGradientBrush>
+            </RadioButton.Background>
+        </RadioButton>
+        <RadioButton x:Name="rdb_active" Content="همه " HorizontalAlignment="Left" Margin="685,195,0,0" Grid.Row="1" VerticalAlignment="Top" Foreground="#FF991313" FontSize="14" IsChecked="True" BorderBrush="#FF262718" FontFamily="B Yekan">
+            <RadioButton.Effect>
+                <DropShadowEffect/>
+            </RadioButton.Effect>
+            <RadioButton.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF3787F9" Offset="0"/>
+                    <GradientStop Color="#FF67A5FF" Offset="1"/>
+                </LinearGradientBrush>
+            </RadioButton.Background>
+        </RadioButton>
+        <TextBox x:Name="txt_address" HorizontalAlignment="Left" Height="27" Margin="183,227,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="292" Grid.Row="1" VerticalContentAlignment="Center" FlowDirection="RightToLeft">
+            <TextBox.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF627BEE" Offset="0"/>
+                    <GradientStop Color="#FFB0B5CF" Offset="1"/>
+                </LinearGradientBrush>
+            </TextBox.Background>
+            <TextBox.Effect>
+                <DropShadowEffect/>
+            </TextBox.Effect>
+        </TextBox>
+        <Label x:Name="label1_Copy" Content="ادرس:" HorizontalAlignment="Left" Margin="471,222,0,0" VerticalAlignment="Top" FlowDirection="RightToLeft" FontSize="14" FontFamily="B Yekan" Grid.Row="1" Height="31" Width="85" VerticalContentAlignment="Center">
+
+            <Label.Effect>
+                <DropShadowEffect/>
+            </Label.Effect>
+        </Label>
+        <RadioButton x:Name="rdb_all_return" Content="مرجوعی" HorizontalAlignment="Left" Margin="685,261,0,0" Grid.Row="1" VerticalAlignment="Top" Foreground="#FF991313" FontSize="14" FontFamily="B Yekan">
+            <RadioButton.Effect>
+                <DropShadowEffect/>
+            </RadioButton.Effect>
+            <RadioButton.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF3787F9" Offset="0"/>
+                    <GradientStop Color="#FF67A5FF" Offset="1"/>
+                </LinearGradientBrush>
+            </RadioButton.Background>
+        </RadioButton>
+        <PersianDateControls:PersianDatePicker x:Name="c_az"  HorizontalAlignment="Left" Height="29" Margin="849,201,0,0" Grid.Row="1" VerticalAlignment="Top" Width="103" DisplayDate="1399/1/1" SelectedDate="1399/1/1"/>
+        <Button x:Name="btn_invioce_print" Content="چاپ فاکتور" HorizontalAlignment="Left" Margin="153,10,0,0" VerticalAlignment="Top" Width="145" Background="#FF22E033" Grid.Row="2" Height="32" Cursor="Hand" TabIndex="2"  RenderTransformOrigin="0.5,0.5" Click="Btn_invioce_print_Click" Foreground="#FF133AC1" >
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+
+    </Grid>
+</Window>
