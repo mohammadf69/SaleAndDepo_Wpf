@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data.SqlClient;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -48,7 +50,7 @@ namespace foroosh
             cmb_type.Items.Add("کسر از انبار");
             cmb_type.SelectedIndex = 0;
             lblproductname.Content = productname;
-            showpriceinfo(search1);
+            showpriceinfo();
          
         }
 
@@ -58,32 +60,35 @@ namespace foroosh
         }
       
         ///////////////تابع ساخت شرط برای نمایش در دیتا گرید 
-        private void showpriceinfo(Func<string>searchstringforprice)
+        private void showpriceinfo()
         {
+            var sql = new StringBuilder(
+                "SELECT * FROM vw_inventory WHERE productid = @productId " +
+                "AND inventorydate BETWEEN @startDate AND @endDate");
+            var parameters = new List<SqlParameter>
+            {
+                new SqlParameter("@productId", ProductID),
+                new SqlParameter("@startDate", Convert.ToDateTime(calendar_az.Text)),
+                new SqlParameter("@endDate", Convert.ToDateTime(calendar_ta.Text))
+            };
 
-            var query = database.Database.SqlQuery<vw_inventory>("select *from vw_inventory where 1=1  and productid = " + ProductID+" "+ searchstringforprice());
-            var i = query.ToList();
-            dataGrid_inventory.ItemsSource = i;
-            //MessageBox.Show(query.ToString() + "");
-        }
-        private string search1()
-        {
-            string searchstring = " and inventorydate between ' " + string.Format("{0:yyyy/MM/dd}", Convert.ToDateTime(calendar_az.Text)) + "' and '" + String.Format("{0:yyyy/MM/dd}", Convert.ToDateTime(calendar_ta.Text)) + "'";
-            if (txt_username.Text != "")
+            if (!string.IsNullOrWhiteSpace(txt_username.Text))
             {
-                searchstring += " and fullname like '%" + txt_username.Text.Trim() + "%'";
-            }
-            if (cmb_type.SelectedIndex==1)
-            {
-                searchstring += " and inventorycount >=1";
-            }
-            else if (cmb_type.SelectedIndex==2)
-            {
-                searchstring+= " and inventorycount <0";
+                sql.Append(" AND fullname LIKE @fullName");
+                parameters.Add(new SqlParameter("@fullName", "%" + txt_username.Text.Trim() + "%"));
             }
 
-            return searchstring;
+            if (cmb_type.SelectedIndex == 1)
+            {
+                sql.Append(" AND inventorycount >= 1");
+            }
+            else if (cmb_type.SelectedIndex == 2)
+            {
+                sql.Append(" AND inventorycount < 0");
+            }
 
+            var rows = database.Database.SqlQuery<vw_inventory>(sql.ToString(), parameters.ToArray()).ToList();
+            dataGrid_inventory.ItemsSource = rows;
         }
     
 
