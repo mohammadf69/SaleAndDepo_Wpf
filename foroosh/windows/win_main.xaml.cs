@@ -28,8 +28,7 @@ namespace foroosh.windows
         anbarzamzamEntities db = new anbarzamzamEntities();
         private void Btn_ErtebatBaMa(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(@"my email is a mohammadfatahi777@gmail.com"+" "+
-                "my phone number is a 09137390387");
+            MessageBox.Show("Contact information is not configured.", "Contact", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         private void Btn_exit(object sender, RoutedEventArgs e)
         {
